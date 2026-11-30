@@ -3,322 +3,480 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNKNOWN — Archivo 031026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080707">
+<title>UNKNOWN ROOM — 031026</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Special+Elite&display=swap');
 
 :root {
-  --blood: #8d1010;
-  --paper: #c9c2ad;
-  --dark: #080807;
+  --red: #a31318;
+  --darkred: #3d090c;
+  --cream: #b9b19e;
+  --grey: #77736b;
+  --black: #080707;
 }
 * { box-sizing: border-box; }
+html, body { margin:0; min-height:100%; background:#080707; color:var(--cream); }
 body {
-  margin: 0;
-  background: #050505;
-  color: #d4d0c3;
-  font-family: 'VT323', monospace;
-  overflow-x: hidden;
+  font-family:'DotGothic16', monospace;
+  font-size:14px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #241414 0%, #0b0909 55%, #030303 100%);
+  overflow-x:hidden;
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-#game {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px;
+button { font:inherit; }
+#noise {
+  position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.09;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,#ddd 3px,transparent 4px);
 }
-#topbar {
-  width: min(960px, 100%);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #514b40;
-  background: #11110f;
-  padding: 8px 12px;
-  color: #aaa28f;
-  font-size: 19px;
-  letter-spacing: 2px;
+#vignette {
+  position:fixed; inset:0; pointer-events:none; z-index:49;
+  background:radial-gradient(ellipse,transparent 45%,#000 100%);
 }
-#topbar strong { color: #a21b1b; }
-#gameTitle {
-  width: min(960px, 100%);
-  text-align: center;
-  padding: 13px 4px 8px;
-  color: #777064;
-  letter-spacing: 5px;
-  font-size: 18px;
+#site {
+  width:min(1120px,96%);
+  margin:18px auto;
+  border:1px solid #55433a;
+  background:#0c0a09;
+  box-shadow:0 0 40px #000,0 0 18px #650b0b30;
+}
+#header {
+  min-height:88px;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:3px double #59443a;
+  background:linear-gradient(90deg,#170d0d,#090808 55%,#170d0d);
+}
+#logo {
+  color:#b9a993;
+  font-size:clamp(23px,5vw,38px);
+  letter-spacing:5px;
+  text-shadow:2px 2px #650b0b;
+}
+#logo small {
+  display:block;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#8a7770;
+  text-shadow:none;
+}
+#headerRight { text-align:right; color:#76685e; font-size:12px; line-height:1.8; }
+#headerRight strong { color:#9d2929; font-weight:normal; }
+#marquee {
+  height:29px;
+  overflow:hidden;
+  border-bottom:1px solid #43342d;
+  background:#100b0b;
+  color:#9b7770;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+}
+#marquee span {
+  display:inline-block;
+  min-width:100%;
+  animation:marquee 22s linear infinite;
+}
+@keyframes marquee { to { transform:translateX(-100%); } }
+#layout {
+  display:grid;
+  grid-template-columns:175px minmax(0,1fr) 165px;
+  gap:12px;
+  padding:13px;
+}
+.panel {
+  border:1px solid #4a3a32;
+  background:#100d0c;
+  padding:10px;
+  min-width:0;
+}
+.panelTitle {
+  color:#a23c37;
+  border-bottom:1px solid #49352e;
+  padding-bottom:6px;
+  margin-bottom:9px;
+  letter-spacing:2px;
+  font-size:13px;
+}
+.navlink {
+  display:block;
+  width:100%;
+  text-align:left;
+  color:#aaa08e;
+  background:#17110f;
+  border:1px solid #392a25;
+  padding:8px 7px;
+  margin:6px 0;
+  font-size:12px;
+  cursor:pointer;
+}
+.navlink:hover, .navlink:focus-visible {
+  color:#eee2d2;
+  background:#351414;
+  border-color:#9a2929;
+  outline:none;
+}
+.navlink:disabled { opacity:.35; cursor:default; }
+#center { min-width:0; }
+#centerTitle {
+  text-align:center;
+  color:#a49a88;
+  letter-spacing:4px;
+  padding:7px 0 12px;
+  font-size:16px;
 }
 #stage {
-  width: min(960px, 100%);
-  aspect-ratio: 4 / 3;
-  max-height: 72vh;
-  min-height: 300px;
-  position: relative;
-  overflow: hidden;
-  background: #171512;
-  border: 5px ridge #514a3e;
-  box-shadow: 0 0 35px #000, 0 0 12px #6d000033;
-  isolation: isolate;
+  position:relative;
+  width:100%;
+  aspect-ratio:4 / 3;
+  min-height:260px;
+  max-height:600px;
+  overflow:hidden;
+  border:5px ridge #59483d;
+  background:#171311;
+  box-shadow:inset 0 0 35px #000,0 0 16px #000;
+  isolation:isolate;
 }
-#roomArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+#scene {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
 }
-#roomArt svg { width: 100%; height: 100%; display: block; }
-#hotspots {
-  position: absolute;
-  inset: 0;
-}
+#scene svg { width:100%; height:100%; display:block; }
+#hotspots { position:absolute; inset:0; z-index:4; }
 .hotspot {
-  position: absolute;
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 0;
-  color: transparent;
-  z-index: 4;
+  position:absolute;
+  background:transparent;
+  border:1px solid transparent;
+  cursor:pointer;
+  padding:0;
 }
 .hotspot:hover, .hotspot:focus-visible {
-  border: 1px dotted #d0c7a5;
-  background: #ffffff0b;
-  outline: none;
+  border:1px dashed #e2c9a5;
+  background:#fff1;
+  outline:none;
 }
-#roomMessage {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  min-height: 42px;
-  padding: 8px 12px;
-  background: #080807e8;
-  border-top: 1px solid #5d5548;
-  color: #d1c9b6;
-  font-size: clamp(17px, 3vw, 23px);
-  z-index: 5;
-  text-align: center;
+#sceneCaption {
+  position:absolute;
+  left:0; right:0; bottom:0;
+  min-height:39px;
+  z-index:5;
+  padding:8px;
+  text-align:center;
+  background:#080707e8;
+  border-top:1px solid #645248;
+  color:#c4b7a2;
+  font-size:13px;
 }
-#controls {
-  width: min(960px, 100%);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 2px;
+#sceneName {
+  text-align:center;
+  color:#997d6d;
+  padding:8px 0;
+  font-size:12px;
+  letter-spacing:3px;
 }
-.gameButton {
-  background: #171512;
-  border: 1px solid #675d4b;
-  color: #c9c0ad;
-  padding: 7px 14px;
-  font-size: 20px;
+#belowStage {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 0;
 }
-.gameButton:hover { background: #38221d; color: white; }
-#lives { color: #a51b1b; font-size: 23px; letter-spacing: 4px; }
+.action {
+  border:1px solid #584238;
+  background:#17100e;
+  color:#b8a997;
+  padding:7px 12px;
+  font-size:12px;
+  cursor:pointer;
+}
+.action:hover { background:#4a1516; color:white; }
+#lives { color:#b51e26; letter-spacing:5px; font-size:18px; }
+#message {
+  min-height:52px;
+  border:1px solid #46362e;
+  background:#100d0c;
+  color:#b4a994;
+  padding:10px;
+  line-height:1.7;
+  font-size:12px;
+}
 #inventory {
-  width: min(960px, 100%);
-  border: 1px solid #514b40;
-  background: #10100e;
-  padding: 8px;
-  color: #827968;
-  font-size: 19px;
+  margin-top:9px;
+  border:1px solid #46362e;
+  padding:9px;
+  color:#82796c;
+  min-height:45px;
+  font-size:12px;
 }
-#inventoryItems { color: #c7bda8; }
-#gate, #overlay, #letterScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #050504;
-  padding: 20px;
+#items { color:#c3b69f; }
+.sideText { color:#84796a; font-size:11px; line-height:1.8; }
+.sideText strong { color:#a33b35; font-weight:normal; }
+#eye {
+  display:block;
+  text-align:center;
+  color:#8b171c;
+  font-family:serif;
+  font-size:65px;
+  text-shadow:0 0 13px #a00;
+  margin:14px 0;
+  animation:eyePulse 5s infinite;
 }
-.gateBox {
-  width: min(440px, 100%);
-  text-align: center;
-  border: 1px solid #50483b;
-  background: #10100e;
-  padding: 30px 22px;
-  box-shadow: 0 0 45px #000;
+@keyframes eyePulse {
+  0%,90%,100% { opacity:.35; }
+  93% { opacity:1; transform:scale(1.08); }
 }
-.gateBox h1 {
-  color: #a21b1b;
-  font-size: clamp(30px, 8vw, 48px);
-  font-weight: normal;
-  letter-spacing: 4px;
+#footer {
+  border-top:3px double #49382f;
+  padding:12px;
+  text-align:center;
+  color:#66574d;
+  font-size:10px;
+  letter-spacing:2px;
 }
-.gateBox p { color: #8c8473; font-size: 21px; }
+#startScreen, #scareScreen, #endingScreen {
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:#050404;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.startBox {
+  width:min(440px,100%);
+  text-align:center;
+  padding:25px;
+  border:1px solid #64453c;
+  background:radial-gradient(#261211,#0b0909 70%);
+  box-shadow:0 0 60px #000;
+}
+.startBox h1 {
+  color:#b32328;
+  font-size:clamp(27px,7vw,42px);
+  letter-spacing:5px;
+  font-weight:normal;
+  text-shadow:0 0 15px #900;
+}
+.startBox p { color:#9b8b78; font-size:12px; line-height:2; }
 #password {
-  background: #050505;
-  border: 1px solid #62594a;
-  color: #ddd4c0;
-  padding: 10px;
-  width: 100%;
-  text-align: center;
-  font-size: 23px;
-  outline: none;
+  width:100%;
+  padding:11px;
+  text-align:center;
+  color:#ddd0bd;
+  background:#050404;
+  border:1px solid #73574a;
+  font:18px monospace;
+  letter-spacing:4px;
 }
-#gateError { color: #b32323; min-height: 24px; }
-#overlay, #letterScreen { display: none; }
-#overlay { background: #000e; z-index: 30; }
-#overlayBox {
-  text-align: center;
-  max-width: 600px;
-  color: #eee;
+#gateError { min-height:22px; color:#c02a2a; margin-top:8px; }
+#scareScreen {
+  display:none;
+  z-index:100;
+  background:#000;
+  flex-direction:column;
+  text-align:center;
 }
-#scareFace {
-  font-family: serif;
-  font-size: clamp(90px, 24vw, 190px);
-  color: #a00000;
-  text-shadow: 0 0 20px red;
-  line-height: 1;
+#scareImage {
+  width:min(90vw,650px);
+  height:min(65vh,480px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse,#391010,#080000 65%);
+  color:#b60000;
+  font-family:serif;
+  font-size:clamp(130px,35vw,300px);
+  text-shadow:0 0 15px red,0 0 55px #f00;
+  animation:distort .12s infinite;
 }
-#scareText { font-size: 30px; letter-spacing: 3px; }
-#letterScreen {
-  z-index: 25;
-  background: #050504;
-  flex-direction: column;
-  overflow-y: auto;
+#scareCaption {
+  margin-top:15px;
+  color:#eee;
+  letter-spacing:5px;
+  font-size:18px;
+}
+@keyframes distort {
+  0% { transform:translate(0) skew(0); filter:contrast(1); }
+  25% { transform:translate(4px,-3px) skew(2deg); filter:contrast(2); }
+  50% { transform:translate(-4px,2px) skew(-3deg); }
+  75% { transform:translate(2px,4px); filter:invert(.2); }
+}
+#endingScreen {
+  display:none;
+  z-index:90;
+  overflow-y:auto;
+  flex-direction:column;
+  background:#050605;
 }
 .terminal {
-  width: min(760px, 100%);
-  border: 2px solid #5c574b;
-  background: #11120f;
-  box-shadow: 0 0 35px #000;
-  padding: 18px;
-  color: #b8c5a7;
+  width:min(760px,100%);
+  border:2px solid #58604b;
+  background:#0c100b;
+  padding:18px;
+  color:#b8c9a9;
+  box-shadow:0 0 35px #000;
 }
-.terminalHead {
-  border-bottom: 1px solid #555;
-  padding-bottom: 10px;
-  color: #8d987c;
-  letter-spacing: 2px;
-}
+.terminal h2 { color:#d0c6ad; font-weight:normal; }
+.terminalHead { border-bottom:1px solid #56604d; padding-bottom:9px; }
 #letterText {
-  white-space: pre-wrap;
-  font-family: 'Special Elite', monospace;
-  font-size: clamp(15px, 3.2vw, 19px);
-  line-height: 1.65;
-  min-height: 220px;
+  white-space:pre-wrap;
+  font-family:'Special Elite',monospace;
+  line-height:1.7;
+  font-size:clamp(14px,3vw,18px);
 }
-.cursor { animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+#cursor { animation:blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity:0; } }
 #clockPanel {
-  width: min(760px, 100%);
-  margin-top: 12px;
-  border: 1px solid #514b40;
-  background: #10100e;
-  text-align: center;
-  padding: 12px;
-  color: #b8aa8e;
+  width:min(760px,100%);
+  border:1px solid #55483b;
+  margin-top:12px;
+  padding:12px;
+  text-align:center;
+  background:#100e0c;
+  color:#b6a58c;
 }
 #clockPanel strong {
-  display: block;
-  color: #a21b1b;
-  font-size: 22px;
-  font-weight: normal;
-  letter-spacing: 2px;
+  display:block;
+  color:#a52a2a;
+  font-weight:normal;
+  letter-spacing:2px;
+  font-size:17px;
 }
-#timer { font-size: 25px; }
+#timer { font-size:23px; padding-top:6px; }
 #flash {
-  position: fixed;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 40;
+  position:fixed;
+  inset:0;
+  z-index:110;
+  background:white;
+  opacity:0;
+  pointer-events:none;
 }
-body.scare #flash { animation: flash 0.35s steps(2); }
+body.flash #flash { animation:flash .28s steps(2); }
 @keyframes flash {
-  0%,100% { opacity: 0; }
-  20%,60% { opacity: .9; }
+  0%,100% { opacity:0; }
+  20%,55% { opacity:.95; }
 }
-#static {
-  position: fixed;
-  inset: 0;
-  z-index: 15;
-  pointer-events: none;
-  opacity: .08;
-  background: repeating-linear-gradient(
-    0deg, transparent 0px, #fff 1px, transparent 2px, transparent 4px
-  );
-}
-#static::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse, transparent 45%, #000 100%);
-}
-.hidden { display: none !important; }
-@media(max-width:600px) {
-  #game { padding: 5px; }
-  #stage { min-height: 290px; max-height: 65vh; }
-  #topbar { font-size: 16px; }
-  #controls { justify-content: center; }
-  .gameButton { font-size: 18px; }
-  #roomMessage { font-size: 17px; }
+.hidden { display:none !important; }
+@media(max-width:760px) {
+  #layout { grid-template-columns:1fr; }
+  #leftPanel { order:2; }
+  #center { order:1; }
+  #rightPanel { order:3; }
+  #leftPanel .navGrid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+  }
+  #leftPanel .navlink { margin:0; }
+  #rightPanel { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #rightPanel .panelTitle { grid-column:1/-1; }
+  #eye { font-size:45px; margin:0; }
+  #stage { min-height:250px; }
 }
 </style>
 </head>
 <body>
-<div id="static"></div>
+<div id="noise"></div>
+<div id="vignette"></div>
 <div id="flash"></div>
 
-<div id="gate">
-  <div class="gateBox">
-    <h1>¿QUIÉN ESTÁ AHÍ?</h1>
-    <p>ARCHIVO RESTRINGIDO // 031026</p>
-    <p>Introduce la contraseña para continuar.</p>
-    <input id="password" type="password" placeholder="••••••" autocomplete="off">
+<div id="startScreen">
+  <div class="startBox">
+    <h1>UNKNOWN ROOM</h1>
+    <p>あなたは見られています<br>ARCHIVE NUMBER: 031026<br><br>NO SIGNAL // NO EXIT</p>
+    <input id="password" type="password" placeholder="PASSWORD" autocomplete="off">
     <br><br>
-    <button class="gameButton" onclick="enterGame()">ENTRAR</button>
+    <button class="action" onclick="enterGame()">ENTER THE SITE</button>
     <div id="gateError"></div>
-    <p style="font-size:15px">NO MIRES DETRÁS DE TI.</p>
+    <p>音量を上げてください。<br>DO NOT PLAY ALONE.</p>
   </div>
 </div>
 
-<div id="game">
-  <div id="topbar">
-    <span>ARCHIVO // <strong>UNKNOWN</strong></span>
-    <span id="levelLabel">ROOM 01</span>
-  </div>
-  <div id="gameTitle">DO NOT TRUST WHAT YOU SEE</div>
+<div id="site">
+  <header id="header">
+    <div id="logo">UNKNOWN ROOM<small>恐怖の記録 — HORROR ARCHIVE</small></div>
+    <div id="headerRight">
+      <strong>● LIVE</strong><br>
+      FILE 031026<br>
+      CONNECTION: UNSTABLE
+    </div>
+  </header>
+  <div id="marquee"><span>WARNING: THIS SITE CONTAINS DISTURBING IMAGES — DO NOT LOOK BEHIND YOU — WARNING: THIS SITE CONTAINS DISTURBING IMAGES — DO NOT LOOK BEHIND YOU — </span></div>
 
-  <div id="stage">
-    <div id="roomArt"></div>
-    <div id="hotspots"></div>
-    <div id="roomMessage">La habitación está en silencio...</div>
-  </div>
+  <div id="layout">
+    <aside class="panel" id="leftPanel">
+      <div class="panelTitle">MENU / メニュー</div>
+      <div class="navGrid">
+        <button class="navlink" onclick="goHome()">01 — MAIN</button>
+        <button class="navlink" onclick="goSection('mirror')">02 — MIRROR</button>
+        <button class="navlink" onclick="goSection('watch')">03 — UTSURU</button>
+        <button class="navlink" onclick="goSection('dolls')">04 — DOLLS ROOM</button>
+        <button class="navlink" onclick="goSection('hall')">05 — RED HALL</button>
+        <button class="navlink" onclick="showHint()">06 — HINT</button>
+      </div>
+      <br>
+      <div class="panelTitle">YOUR STATUS</div>
+      <div class="sideText">
+        LIVES: <strong id="sideLives">♥ ♥ ♥</strong><br>
+        FOUND: <strong id="foundCount">0 / 0</strong><br>
+        FILE: <strong>UNKNOWN</strong>
+      </div>
+    </aside>
 
-  <div id="controls">
-    <div id="lives">♥ ♥ ♥</div>
-    <button class="gameButton" onclick="goBack()">◀ ATRÁS</button>
-    <button class="gameButton" onclick="toggleMusic()">♫ SONIDO</button>
-    <button class="gameButton" onclick="showHint()">¿PISTA?</button>
-  </div>
+    <main id="center">
+      <div id="centerTitle">WELCOME TO THE UNKNOWN SITE</div>
+      <div id="stage">
+        <div id="scene"></div>
+        <div id="hotspots"></div>
+        <div id="sceneCaption">Haz clic en algún lugar. No todo es lo que parece.</div>
+      </div>
+      <div id="sceneName">MAIN PAGE — 01</div>
+      <div id="belowStage">
+        <span id="lives">♥ ♥ ♥</span>
+        <button class="action" onclick="goBack()">◀ BACK</button>
+        <button class="action" onclick="toggleMusic()">♫ SOUND ON</button>
+        <button class="action" onclick="showHint()">HELP ?</button>
+      </div>
+      <div id="message">La página parece estar vacía. Busca algo extraño.</div>
+      <div id="inventory">ITEMS / INVENTARIO: <span id="items">EMPTY</span></div>
+    </main>
 
-  <div id="inventory">
-    INVENTARIO: <span id="inventoryItems">VACÍO</span>
+    <aside class="panel" id="rightPanel">
+      <div class="panelTitle">SPECIAL NOTICE</div>
+      <div class="sideText">
+        このサイトは安全ではありません。<br>
+        <strong>THIS SITE IS NOT SAFE.</strong><br><br>
+        Si algo cambia, no cierres los ojos.<br><br>
+        <span id="eye">◉</span>
+        <strong>VISITOR UNKNOWN</strong>
+      </div>
+    </aside>
   </div>
+  <footer id="footer">
+    UNKNOWN ROOM © 2026 — LAST UPDATED: 03.10.2026
+    <br>YOU ARE VISITOR NUMBER: 000031
+  </footer>
 </div>
 
-<div id="overlay">
-  <div id="overlayBox">
-    <div id="scareFace">◉</div>
-    <div id="scareText">NO DEBISTE HACER ESO.</div>
-  </div>
+<div id="scareScreen">
+  <div id="scareImage">◉</div>
+  <div id="scareCaption">YOU SHOULD NOT HAVE LOOKED.</div>
 </div>
 
-<div id="letterScreen">
+<div id="endingScreen">
   <div class="terminal">
     <div class="terminalHead">SYSTEM TERMINAL — UNKNOWN FILE</div>
-    <h2 style="font-weight:normal;color:#d0c6ad">CONFESIÓN.TXT</h2>
-    <div id="letterText"></div><span class="cursor">█</span>
+    <h2>CONFESIÓN.TXT</h2>
+    <div id="letterText"></div><span id="cursor">█</span>
   </div>
   <div id="clockPanel">
     <strong>Tiempo sintiéndome viva</strong>
@@ -328,416 +486,545 @@ body.scare #flash { animation: flash 0.35s steps(2); }
 
 
 <script>
-const $ = id => document.getElementById(id);
+/* =========================================
+   UNKNOWN ROOM — MOTOR DE EXPLORACIÓN
+========================================= */
 
-let room = 1;
+let currentPage = "main";
 let lives = 3;
 let inventory = [];
 let clues = {};
-let history = [];
-let musicOn = true;
-let scareActive = false;
+let historyPages = [];
+let unlocked = {
+  mirror: true,
+  watch: false,
+  dolls: false,
+  hall: false
+};
+let dollSequence = [];
+let dollProgress = 0;
+let visitorClicks = 0;
+let musicEnabled = true;
 let gameStarted = false;
-let typingStarted = false;
-let musicFrame = null;
 
-const songId = "vbLLon6_PI4";
+function setMessage(text) {
+  document.getElementById("message").textContent = text;
+  document.getElementById("sceneCaption").textContent = text;
+}
 
-const rooms = {
-  1: {
-    name: "ROOM 01 — THE EMPTY ROOM",
-    message: "Una habitación vieja. Algo parece observarte.",
-    art: `
-    <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="wall" x2="0" y2="1">
-          <stop stop-color="#555044"/><stop offset="1" stop-color="#24231e"/>
-        </linearGradient>
-        <linearGradient id="floor" x2="0" y2="1">
-          <stop stop-color="#39352d"/><stop offset="1" stop-color="#100f0d"/>
-        </linearGradient>
-      </defs>
-      <rect width="960" height="720" fill="#090908"/>
-      <rect x="0" y="0" width="960" height="510" fill="url(#wall)"/>
-      <path d="M0 510 L960 510 L960 720 L0 720Z" fill="url(#floor)"/>
-      <path d="M0 510 L480 420 L960 510" fill="none" stroke="#77705c" stroke-width="5"/>
-      <path d="M0 0 L0 720 M960 0 L960 720" stroke="#171612" stroke-width="16"/>
-      <path d="M60 0 V500 M900 0 V500" stroke="#6c6351" opacity=".25" stroke-width="3"/>
-      <rect x="90" y="110" width="200" height="280" fill="#151512" stroke="#827762" stroke-width="13"/>
-      <rect x="108" y="128" width="164" height="244" fill="#292b29" stroke="#383b36" stroke-width="7"/>
-      <path d="M130 160 Q190 135 250 170 L235 330 Q190 350 145 320Z" fill="#74776c" opacity=".25"/>
-      <path d="M180 170 Q205 220 185 285" fill="none" stroke="#aaa997" opacity=".15" stroke-width="8"/>
-      <rect x="390" y="85" width="180" height="130" fill="#191713" stroke="#6c604c" stroke-width="9"/>
-      <rect x="404" y="99" width="152" height="102" fill="#28251e"/>
-      <circle cx="480" cy="150" r="40" fill="#9a8d6b" opacity=".5"/>
-      <circle cx="480" cy="150" r="33" fill="#25231e" stroke="#b0a17a" stroke-width="3"/>
-      <path d="M480 150 L480 120 M480 150 L502 162" stroke="#d2c5a4" stroke-width="4"/>
-      <rect x="675" y="120" width="175" height="240" fill="#201e18" stroke="#81745d" stroke-width="12"/>
-      <rect x="690" y="135" width="145" height="210" fill="#28251f"/>
-      <path d="M720 180 Q750 150 800 195 L780 275 Q745 295 720 250Z" fill="#625b4e"/>
-      <circle cx="748" cy="220" r="7" fill="#d0c3a0"/>
-      <circle cx="784" cy="220" r="7" fill="#d0c3a0"/>
-      <path d="M748 255 Q766 275 785 252" stroke="#181513" stroke-width="7" fill="none"/>
-      <path d="M0 570 L960 570" stroke="#786d56" stroke-width="4" opacity=".3"/>
-      <path d="M0 650 L960 650" stroke="#786d56" stroke-width="3" opacity=".2"/>
-      <path d="M340 510 L400 720 M620 510 L560 720" stroke="#080807" stroke-width="7" opacity=".4"/>
-      <ellipse cx="480" cy="510" rx="330" ry="30" fill="#090807" opacity=".5"/>
-      <text x="480" y="690" text-anchor="middle" fill="#aaa08a" opacity=".3" font-size="17">DON'T LOOK TOO LONG</text>
-    </svg>`,
-    objects: [
-      {id:"mirror", x:8, y:14, w:23, h:42, label:"Espejo"},
-      {id:"clock", x:40, y:10, w:20, h:21, label:"Reloj"},
-      {id:"picture", x:69, y:15, w:20, h:37, label:"Cuadro"},
-      {id:"door", x:43, y:57, w:18, h:35, label:"Puerta"}
-    ]
-  },
-  2: {
-    name: "ROOM 02 — THE RED HALL",
-    message: "El pasillo huele a humedad. Hay algo al final.",
-    art: `
-    <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg">
-      <rect width="960" height="720" fill="#090706"/>
-      <path d="M0 0 L960 0 L760 500 L200 500Z" fill="#3b211e"/>
-      <path d="M0 0 L200 500 L200 720 L0 720Z" fill="#211613"/>
-      <path d="M960 0 L760 500 L760 720 L960 720Z" fill="#211613"/>
-      <path d="M200 500 L760 500 L960 720 L0 720Z" fill="#332b24"/>
-      <path d="M200 500 L480 0 L760 500" fill="none" stroke="#6d4337" stroke-width="6"/>
-      <path d="M200 500 L0 720 M760 500 L960 720" stroke="#090807" stroke-width="8"/>
-      <rect x="385" y="115" width="190" height="385" fill="#120e0c" stroke="#6a4938" stroke-width="12"/>
-      <rect x="405" y="135" width="150" height="345" fill="#2b1a16"/>
-      <circle cx="530" cy="315" r="8" fill="#b69c6d"/>
-      <path d="M405 140 L555 480" stroke="#8e6350" opacity=".15" stroke-width="8"/>
-      <rect x="45" y="170" width="105" height="160" fill="#16110f" stroke="#705346" stroke-width="8"/>
-      <path d="M60 185 L135 315 M135 185 L60 315" stroke="#604136" stroke-width="5"/>
-      <rect x="800" y="150" width="110" height="180" fill="#18110f" stroke="#705346" stroke-width="8"/>
-      <path d="M815 170 Q855 130 895 175 L890 285 Q855 320 815 280Z" fill="#5e4a40"/>
-      <circle cx="845" cy="215" r="9" fill="#e3d2b3"/>
-      <circle cx="875" cy="215" r="9" fill="#e3d2b3"/>
-      <path d="M845 255 Q860 270 879 250" stroke="#1a0808" stroke-width="9" fill="none"/>
-      <path d="M0 610 L960 610 M150 550 L810 550" stroke="#8b7560" opacity=".18" stroke-width="4"/>
-      <path d="M480 500 L480 720" stroke="#0a0807" stroke-width="6"/>
-      <ellipse cx="480" cy="490" rx="100" ry="18" fill="#000" opacity=".5"/>
-      <text x="480" y="680" text-anchor="middle" fill="#c0a58d" opacity=".3" font-size="18">SHE KNOWS THE DATE</text>
-    </svg>`,
-    objects: [
-      {id:"window", x:3, y:22, w:15, h:25, label:"Ventana"},
-      {id:"painting", x:82, y:18, w:14, h:29, label:"Retrato"},
-      {id:"door2", x:39, y:15, w:22, h:55, label:"Puerta"},
-      {id:"floor2", x:35, y:72, w:30, h:20, label:"Suelo"}
-    ]
-  },
-  3: {
-    name: "ROOM 03 — THE WATCHER",
-    message: "No estás sola. Encuentra la salida.",
-    art: `
-    <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg">
-      <rect width="960" height="720" fill="#080909"/>
-      <rect x="0" y="0" width="960" height="520" fill="#202322"/>
-      <path d="M0 520 L960 520 L960 720 L0 720Z" fill="#101211"/>
-      <path d="M0 0 L960 0 M0 520 L960 520" stroke="#5c625d" stroke-width="7"/>
-      <path d="M70 0 V520 M890 0 V520" stroke="#090b0a" stroke-width="20"/>
-      <rect x="95" y="100" width="180" height="240" fill="#090b0a" stroke="#62645c" stroke-width="10"/>
-      <rect x="112" y="118" width="146" height="204" fill="#242725"/>
-      <path d="M125 145 L245 300 M245 145 L125 300" stroke="#777c70" stroke-width="5" opacity=".4"/>
-      <rect x="365" y="75" width="230" height="170" fill="#0a0b0a" stroke="#62645c" stroke-width="10"/>
-      <rect x="382" y="92" width="196" height="136" fill="#252a26"/>
-      <circle cx="480" cy="160" r="50" fill="#0b0d0c"/>
-      <circle cx="460" cy="150" r="9" fill="#d2d2bd"/>
-      <circle cx="500" cy="150" r="9" fill="#d2d2bd"/>
-      <path d="M455 185 Q480 210 505 185" stroke="#a8a696" stroke-width="5" fill="none"/>
-      <rect x="680" y="110" width="180" height="280" fill="#080909" stroke="#64645a" stroke-width="12"/>
-      <rect x="698" y="128" width="144" height="244" fill="#282722"/>
-      <path d="M720 155 Q770 115 820 160 L810 335 Q770 370 725 330Z" fill="#514f43"/>
-      <circle cx="750" cy="220" r="10" fill="#ddd5bd"/>
-      <circle cx="790" cy="220" r="10" fill="#ddd5bd"/>
-      <path d="M745 270 Q770 300 798 270" stroke="#0b0908" stroke-width="12" fill="none"/>
-      <path d="M0 610 L960 610 M0 680 L960 680" stroke="#4f544d" stroke-width="4" opacity=".3"/>
-      <path d="M300 520 L200 720 M660 520 L760 720" stroke="#090a09" stroke-width="9"/>
-      <ellipse cx="480" cy="510" rx="360" ry="30" fill="#000" opacity=".6"/>
-      <text x="480" y="680" text-anchor="middle" fill="#b4b7a7" opacity=".3" font-size="18">7314</text>
-    </svg>`,
-    objects: [
-      {id:"symbol1", x:9, y:14, w:20, h:35, label:"Ventana"},
-      {id:"symbol2", x:37, y:10, w:25, h:25, label:"Monitor"},
-      {id:"symbol3", x:70, y:14, w:21, h:42, label:"Figura"},
-      {id:"symbolDoor", x:40, y:60, w:22, h:30, label:"Salida"}
-    ]
-  }
+function addItem(key, name) {
+  if (clues[key]) return false;
+  clues[key] = true;
+  inventory.push(name);
+  document.getElementById("items").textContent = inventory.join(" / ");
+  document.getElementById("foundCount").textContent =
+    Object.keys(clues).length + " / 10";
+  return true;
+}
+
+function updateLives() {
+  const hearts = "♥ ".repeat(Math.max(0, lives)).trim() || "—";
+  document.getElementById("lives").textContent = hearts;
+  document.getElementById("sideLives").textContent = hearts;
+}
+
+function makeHotspot(id, x, y, w, h, label) {
+  return { id, x, y, w, h, label };
+}
+
+/* =========================================
+   ESCENARIOS ORIGINALES
+========================================= */
+
+const scenes = {
+
+main: {
+  title: "MAIN PAGE — 01",
+  heading: "WELCOME TO THE UNKNOWN SITE",
+  caption: "Haz clic en algún lugar. No todo es lo que parece.",
+  svg: `
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mwall" x2="0" y2="1">
+        <stop stop-color="#39312b"/>
+        <stop offset="1" stop-color="#100e0d"/>
+      </linearGradient>
+      <radialGradient id="mlight">
+        <stop stop-color="#74604b" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="600" fill="#080707"/>
+    <rect width="800" height="450" fill="url(#mwall)"/>
+    <rect y="450" width="800" height="150" fill="#171210"/>
+    <ellipse cx="400" cy="190" rx="350" ry="270" fill="url(#mlight)"/>
+    <path d="M0 450 L800 450" stroke="#716052" stroke-width="5"/>
+    <path d="M35 0 V450 M765 0 V450" stroke="#100c0a" stroke-width="22"/>
+    <rect x="65" y="85" width="190" height="270" fill="#0a0908" stroke="#716052" stroke-width="11"/>
+    <rect x="80" y="100" width="160" height="240" fill="#28221d"/>
+    <path d="M95 115 Q170 80 225 125 L215 315 Q165 340 105 310Z" fill="#4a4036"/>
+    <circle cx="145" cy="205" r="12" fill="#c9b99b"/>
+    <circle cx="190" cy="205" r="12" fill="#c9b99b"/>
+    <path d="M145 255 Q165 280 192 255" fill="none" stroke="#100b0a" stroke-width="13"/>
+    <rect x="315" y="80" width="170" height="170" fill="#14100e" stroke="#8b7560" stroke-width="9"/>
+    <circle cx="400" cy="165" r="62" fill="#25201b" stroke="#a28b6c" stroke-width="5"/>
+    <circle cx="400" cy="165" r="49" fill="#080807"/>
+    <circle cx="383" cy="155" r="9" fill="#d8c9a6"/>
+    <circle cx="417" cy="155" r="9" fill="#d8c9a6"/>
+    <path d="M380 190 Q400 208 420 190" fill="none" stroke="#a18e77" stroke-width="5"/>
+    <rect x="550" y="100" width="175" height="310" fill="#100d0b" stroke="#75604e" stroke-width="12"/>
+    <rect x="567" y="118" width="141" height="275" fill="#241b17"/>
+    <circle cx="680" cy="265" r="7" fill="#b5a078"/>
+    <path d="M0 520 Q200 480 400 530 T800 520" fill="none" stroke="#504035" stroke-width="4"/>
+    <text x="400" y="570" text-anchor="middle" fill="#a18d77" font-size="15" opacity=".6">WELCOME. WE HAVE BEEN WAITING.</text>
+  </svg>`,
+  spots: [
+    makeHotspot("mainMirror", 7, 13, 25, 48, "MIRROR"),
+    makeHotspot("mainEye", 39, 13, 23, 34, "EYE"),
+    makeHotspot("mainDoor", 68, 15, 23, 55, "DOOR")
+  ]
+},
+
+mirror: {
+  title: "MIRROR ROOM — 02",
+  heading: "THE ROOM THAT REMEMBERS",
+  caption: "Tu reflejo no parece estar haciendo lo mismo que tú.",
+  svg: `
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="600" fill="#100e0c"/>
+    <rect width="800" height="440" fill="#39332b"/>
+    <path d="M0 440 L800 440 L800 600 L0 600Z" fill="#1b1713"/>
+    <path d="M0 440 L400 385 L800 440" fill="none" stroke="#776c5a" stroke-width="5"/>
+    <rect x="55" y="75" width="195" height="300" fill="#17130f" stroke="#8a785d" stroke-width="12"/>
+    <rect x="72" y="92" width="161" height="266" fill="#5a5b52"/>
+    <path d="M91 120 Q165 88 215 130 L205 320 Q165 345 100 320Z" fill="#30312e"/>
+    <ellipse cx="155" cy="210" rx="55" ry="85" fill="#77776c" opacity=".35"/>
+    <circle cx="135" cy="190" r="8" fill="#ded5bd"/>
+    <circle cx="177" cy="190" r="8" fill="#ded5bd"/>
+    <path d="M130 240 Q155 265 180 240" stroke="#0a0908" stroke-width="10" fill="none"/>
+    <rect x="320" y="65" width="160" height="135" fill="#16120f" stroke="#8a785d" stroke-width="10"/>
+    <circle cx="400" cy="132" r="52" fill="#28231d" stroke="#b2a080" stroke-width="4"/>
+    <circle cx="400" cy="132" r="43" fill="#080807"/>
+    <path d="M400 132 L400 100 M400 132 L427 146" stroke="#c5b18a" stroke-width="5"/>
+    <rect x="550" y="75" width="190" height="265" fill="#1a1512" stroke="#77654e" stroke-width="10"/>
+    <rect x="565" y="90" width="160" height="235" fill="#39332b"/>
+    <circle cx="625" cy="185" r="9" fill="#d9cdb3"/>
+    <circle cx="670" cy="185" r="9" fill="#d9cdb3"/>
+    <path d="M625 235 Q650 260 677 235" fill="none" stroke="#130d0c" stroke-width="12"/>
+    <path d="M0 490 L800 490 M0 550 L800 550" stroke="#71604d" opacity=".2" stroke-width="4"/>
+    <text x="400" y="575" text-anchor="middle" fill="#c0b39b" opacity=".4" font-size="15">428</text>
+  </svg>`,
+  spots: [
+    makeHotspot("mirrorGlass", 7, 13, 25, 50, "MIRROR"),
+    makeHotspot("clockGlass", 39, 9, 22, 25, "CLOCK"),
+    makeHotspot("photoGlass", 69, 12, 23, 44, "PHOTO"),
+    makeHotspot("mirrorDoor", 39, 72, 22, 20, "DOOR")
+  ]
+},
+
+watch: {
+  title: "UTSURU — 03",
+  heading: "SURVEILLANCE ROOM",
+  caption: "Las cámaras están encendidas. Una de ellas te está siguiendo.",
+  svg: `
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="600" fill="#080b0a"/>
+    <rect x="25" y="35" width="750" height="430" fill="#202522" stroke="#716b58" stroke-width="12"/>
+    <g fill="#090d0c" stroke="#677065" stroke-width="6">
+      <rect x="55" y="65" width="210" height="155"/>
+      <rect x="295" y="65" width="210" height="155"/>
+      <rect x="535" y="65" width="210" height="155"/>
+      <rect x="55" y="250" width="210" height="175"/>
+      <rect x="295" y="250" width="210" height="175"/>
+      <rect x="535" y="250" width="210" height="175"/>
+    </g>
+    <g fill="#27322b">
+      <rect x="67" y="77" width="186" height="131"/>
+      <rect x="307" y="77" width="186" height="131"/>
+      <rect x="547" y="77" width="186" height="131"/>
+      <rect x="67" y="262" width="186" height="151"/>
+      <rect x="307" y="262" width="186" height="151"/>
+      <rect x="547" y="262" width="186" height="151"/>
+    </g>
+    <g fill="#d0c7a7">
+      <circle cx="151" cy="130" r="8"/><circle cx="186" cy="130" r="8"/>
+      <circle cx="397" cy="130" r="8"/><circle cx="432" cy="130" r="8"/>
+      <circle cx="638" cy="130" r="8"/><circle cx="673" cy="130" r="8"/>
+    </g>
+    <g fill="#0b0b0a">
+      <path d="M130 155 Q168 190 205 155 L205 205 L130 205Z"/>
+      <path d="M370 155 Q415 195 460 155 L460 205 L370 205Z"/>
+      <path d="M610 155 Q655 190 700 155 L700 205 L610 205Z"/>
+    </g>
+    <rect x="0" y="470" width="800" height="130" fill="#151613"/>
+    <rect x="225" y="475" width="350" height="90" fill="#282b24" stroke="#74705c" stroke-width="6"/>
+    <rect x="245" y="490" width="310" height="55" fill="#060a08"/>
+    <text x="400" y="525" fill="#7e9a77" text-anchor="middle" font-size="20">SIGNAL LOST</text>
+    <text x="400" y="585" fill="#aa2929" text-anchor="middle" font-size="14">CAMERA 04 — DO NOT TURN AROUND</text>
+  </svg>`,
+  spots: [
+    makeHotspot("cam1", 7, 11, 26, 27, "CAMERA 01"),
+    makeHotspot("cam2", 37, 11, 26, 27, "CAMERA 02"),
+    makeHotspot("cam3", 67, 11, 26, 27, "CAMERA 03"),
+    makeHotspot("cam4", 7, 42, 26, 30, "CAMERA 04"),
+    makeHotspot("cam5", 37, 42, 26, 30, "CAMERA 05"),
+    makeHotspot("cam6", 67, 42, 26, 30, "CAMERA 06"),
+    makeHotspot("monitor", 28, 78, 44, 16, "MONITOR")
+  ]
+},
+
+dolls: {
+  title: "NINGYOUNOMA — 04",
+  heading: "THE DOLLS ROOM",
+  caption: "Cuatro muñecas. Una secuencia. No te equivoques.",
+  svg: `
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="600" fill="#17100f"/>
+    <rect x="0" y="0" width="800" height="440" fill="#392a25"/>
+    <path d="M0 440 L800 440 L800 600 L0 600Z" fill="#17100e"/>
+    <path d="M35 0 V440 M765 0 V440" stroke="#120d0c" stroke-width="20"/>
+    <path d="M0 440 L800 440" stroke="#8c6b57" stroke-width="6"/>
+    <g stroke="#16100e" stroke-width="7">
+      <rect x="65" y="80" width="130" height="260" rx="45" fill="#a28a70"/>
+      <rect x="245" y="80" width="130" height="260" rx="45" fill="#b9a58a"/>
+      <rect x="425" y="80" width="130" height="260" rx="45" fill="#8f7b67"/>
+      <rect x="605" y="80" width="130" height="260" rx="45" fill="#aa927b"/>
+    </g>
+    <g fill="#211815">
+      <ellipse cx="108" cy="180" rx="12" ry="17"/><ellipse cx="155" cy="180" rx="12" ry="17"/>
+      <ellipse cx="288" cy="180" rx="12" ry="17"/><ellipse cx="335" cy="180" rx="12" ry="17"/>
+      <ellipse cx="468" cy="180" rx="12" ry="17"/><ellipse cx="515" cy="180" rx="12" ry="17"/>
+      <ellipse cx="648" cy="180" rx="12" ry="17"/><ellipse cx="695" cy="180" rx="12" ry="17"/>
+    </g>
+    <g fill="#a51b1b">
+      <circle cx="108" cy="180" r="4"/><circle cx="155" cy="180" r="4"/>
+      <circle cx="288" cy="180" r="4"/><circle cx="335" cy="180" r="4"/>
+      <circle cx="468" cy="180" r="4"/><circle cx="515" cy="180" r="4"/>
+      <circle cx="648" cy="180" r="4"/><circle cx="695" cy="180" r="4"/>
+    </g>
+    <g fill="#281d19">
+      <path d="M115 225 Q132 240 150 225" stroke="#281d19" stroke-width="8" fill="none"/>
+      <path d="M295 225 Q312 240 330 225" stroke="#281d19" stroke-width="8" fill="none"/>
+      <path d="M475 225 Q492 240 510 225" stroke="#281d19" stroke-width="8" fill="none"/>
+      <path d="M655 225 Q672 240 690 225" stroke="#281d19" stroke-width="8" fill="none"/>
+    </g>
+    <g fill="#ded0b9" font-size="22" text-anchor="middle">
+      <text x="130" y="390">?</text><text x="310" y="390">?</text>
+      <text x="490" y="390">?</text><text x="670" y="390">?</text>
+    </g>
+    <text x="400" y="540" fill="#a68c7a" font-size="17" text-anchor="middle">THEY ARE WAITING FOR YOU</text>
+  </svg>`,
+  spots: [
+    makeHotspot("doll1", 7, 12, 18, 48, "DOLL 1"),
+    makeHotspot("doll2", 29, 12, 18, 48, "DOLL 2"),
+    makeHotspot("doll3", 52, 12, 18, 48, "DOLL 3"),
+    makeHotspot("doll4", 75, 12, 18, 48, "DOLL 4")
+  ]
+},
+
+hall: {
+  title: "RED HALL — 05",
+  heading: "THE LAST CORRIDOR",
+  caption: "Al fondo hay una puerta. Algo se mueve detrás de ti.",
+  svg: `
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="600" fill="#090606"/>
+    <path d="M0 0 L800 0 L630 440 L170 440Z" fill="#421a19"/>
+    <path d="M0 0 L170 440 L170 600 L0 600Z" fill="#1b100e"/>
+    <path d="M800 0 L630 440 L630 600 L800 600Z" fill="#1b100e"/>
+    <path d="M170 440 L630 440 L800 600 L0 600Z" fill="#261d18"/>
+    <rect x="310" y="75" width="180" height="365" fill="#100908" stroke="#795449" stroke-width="12"/>
+    <rect x="328" y="92" width="144" height="330" fill="#281412"/>
+    <circle cx="450" cy="270" r="7" fill="#c8a47d"/>
+    <path d="M0 440 L400 340 L800 440" fill="none" stroke="#8d6552" stroke-width="5"/>
+    <path d="M170 440 L0 600 M630 440 L800 600" stroke="#080606" stroke-width="8"/>
+    <g fill="#a51a1a" font-size="30" opacity=".65">
+      <text x="100" y="150">7</text><text x="670" y="180">3</text>
+      <text x="110" y="360">1</text><text x="685" y="375">4</text>
+    </g>
+    <text x="400" y="560" fill="#bd9a83" opacity=".5" text-anchor="middle" font-size="16">7314</text>
+  </svg>`,
+  spots: [
+    makeHotspot("hallLeft", 5, 15, 22, 55, "WALL"),
+    makeHotspot("hallRight", 72, 15, 22, 55, "WALL"),
+    makeHotspot("hallDoor", 38, 13, 24, 61, "FINAL DOOR")
+  ]
+}
 };
 
-function message(text) {
-  $("roomMessage").textContent = text;
-}
+/* =========================================
+   DIBUJAR Y CAMBIAR DE PÁGINA
+========================================= */
 
-function drawRoom() {
-  if (room > 3) return;
-  const data = rooms[room];
-  $("levelLabel").textContent = data.name;
-  $("roomArt").innerHTML = data.art;
-  $("hotspots").innerHTML = "";
-  message(data.message);
+function drawPage() {
+  const data = scenes[currentPage];
+  if (!data) return;
 
-  data.objects.forEach(obj => {
-    const button = document.createElement("button");
-    button.className = "hotspot";
-    button.title = obj.label;
-    button.setAttribute("aria-label", obj.label);
-    button.style.left = obj.x + "%";
-    button.style.top = obj.y + "%";
-    button.style.width = obj.w + "%";
-    button.style.height = obj.h + "%";
-    button.onclick = () => interact(obj.id);
-    $("hotspots").appendChild(button);
+  document.getElementById("centerTitle").textContent = data.heading;
+  document.getElementById("sceneName").textContent = data.title;
+  document.getElementById("scene").innerHTML = data.svg;
+  document.getElementById("sceneCaption").textContent = data.caption;
+
+  const area = document.getElementById("hotspots");
+  area.innerHTML = "";
+
+  data.spots.forEach(spot => {
+    const b = document.createElement("button");
+    b.className = "hotspot";
+    b.title = spot.label;
+    b.setAttribute("aria-label", spot.label);
+    b.style.left = spot.x + "%";
+    b.style.top = spot.y + "%";
+    b.style.width = spot.w + "%";
+    b.style.height = spot.h + "%";
+    b.addEventListener("click", () => interact(spot.id));
+    area.appendChild(b);
   });
 
-  $("lives").textContent = "♥ ".repeat(lives).trim();
-  $("inventoryItems").textContent =
-    inventory.length ? inventory.join(" / ") : "VACÍO";
+  updateLives();
 }
 
-function addClue(key, text) {
-  if (clues[key]) {
-    message("Ya examinaste esto. No hay nada nuevo.");
+function goHome() {
+  if (!gameStarted) return;
+  historyPages.push(currentPage);
+  currentPage = "main";
+  drawPage();
+  setMessage("La página principal sigue ahí. ¿Qué más ha cambiado?");
+}
+
+function goSection(name) {
+  if (!gameStarted) return;
+  if (!scenes[name]) return;
+
+  if (name === "watch" && !unlocked.watch) {
+    setMessage("La señal está bloqueada. Primero debes abrir el espejo.");
     return;
   }
-  clues[key] = true;
-  inventory.push(text);
-  $("inventoryItems").textContent = inventory.join(" / ");
-}
-
-function interact(id) {
-  if (scareActive || !gameStarted) return;
-
-  if (room === 1) {
-    if (id === "mirror") {
-      addClue("mirror", "Espejo: 4");
-      message("Tu reflejo tarda un segundo en imitarte. En el cristal aparece un 4.");
-    }
-    if (id === "clock") {
-      addClue("clock", "Reloj: 2");
-      message("El reloj está detenido. Las manecillas señalan el número 2.");
-    }
-    if (id === "picture") {
-      addClue("picture", "Cuadro: 8");
-      message("Detrás del cuadro hay un número escrito: 8.");
-    }
-    if (id === "door") {
-      if (!clues.mirror || !clues.clock || !clues.picture) {
-        message("La puerta está cerrada. Busca pistas en la habitación.");
-        return;
-      }
-      const answer = prompt("INTRODUCE EL CÓDIGO DE TRES CIFRAS");
-      if (answer === null) return;
-      if (answer.trim() === "428") {
-        message("La cerradura se abre lentamente...");
-        setTimeout(() => changeRoom(2), 900);
-      } else {
-        loseLife("EL ESPEJO NO TE RECONOCE.");
-      }
-    }
+  if (name === "dolls" && !unlocked.dolls) {
+    setMessage("La puerta de las muñecas sigue cerrada.");
+    return;
+  }
+  if (name === "hall" && !unlocked.hall) {
+    setMessage("Todavía no puedes entrar al último pasillo.");
+    return;
   }
 
-  if (room === 2) {
-    if (id === "window") {
-      addClue("window", "Ventana: 03");
-      message("En el vidrio empañado alguien escribió: 03.");
-    }
-    if (id === "painting") {
-      addClue("painting", "Retrato: 10");
-      message("La persona del retrato tiene la fecha 10 escrita en el cuello.");
-    }
-    if (id === "floor2") {
-      addClue("floor2", "Suelo: 26");
-      message("Una baldosa suelta esconde el número 26.");
-    }
-    if (id === "door2") {
-      if (!clues.window || !clues.painting || !clues.floor2) {
-        message("La puerta necesita seis cifras. Revisa el pasillo.");
-        return;
-      }
-      const answer = prompt("SEIS CIFRAS. ¿QUÉ FECHA ESTÁS BUSCANDO?");
-      if (answer === null) return;
-      if (answer.trim() === "031026") {
-        message("La puerta se abre. Una voz susurra tu nombre...");
-        setTimeout(() => changeRoom(3), 900);
-      } else {
-        loseLife("ESA NO ES NUESTRA FECHA.");
-      }
-    }
-  }
-
-  if (room === 3) {
-    if (id === "symbol1") {
-      addClue("symbol1", "Símbolo: 7");
-      message("Hay un 7 rayado en la pared. Parece recién escrito.");
-    }
-    if (id === "symbol2") {
-      addClue("symbol2", "Símbolo: 3");
-      message("El monitor parpadea tres veces y muestra un 3.");
-    }
-    if (id === "symbol3") {
-      addClue("symbol3", "Símbolo: 1");
-      message("La figura levanta un dedo. Detrás de ella hay un 1.");
-      if (!clues.symbol3) setTimeout(() => scare("NO LEVANTES LA MIRADA."), 500);
-    }
-    if (id === "symbolDoor") {
-      if (!clues.symbol1 || !clues.symbol2 || !clues.symbol3) {
-        message("La salida está cerrada. Todavía falta una pista.");
-        return;
-      }
-      const answer = prompt("INTRODUCE EL CÓDIGO FINAL");
-      if (answer === null) return;
-      if (answer.trim() === "7314") {
-        message("ACCESO CONCEDIDO. ARCHIVO DESBLOQUEADO.");
-        setTimeout(showEnding, 1000);
-      } else {
-        loseLife("AHORA SABE QUE ESTÁS AQUÍ.");
-      }
-    }
-  }
-}
-
-function changeRoom(next) {
-  history.push(room);
-  room = next;
-  drawRoom();
+  historyPages.push(currentPage);
+  currentPage = name;
+  drawPage();
+  setMessage(scenes[name].caption);
 }
 
 function goBack() {
-  if (scareActive) return;
-  if (history.length) {
-    room = history.pop();
-    drawRoom();
-  } else {
-    message("No hay ningún lugar al que regresar.");
+  if (!gameStarted) return;
+  if (historyPages.length === 0) {
+    goHome();
+    return;
   }
+  currentPage = historyPages.pop();
+  drawPage();
+  setMessage("Has regresado. Pero algo parece diferente.");
 }
 
 function showHint() {
-  if (room === 1) message("Examina el espejo, el reloj y el cuadro. Los números forman un código.");
-  if (room === 2) message("Busca tres partes de una fecha: día, mes y año.");
-  if (room === 3) message("La habitación guarda cuatro cifras. No confíes en la figura.");
+  const hints = {
+    main: "Busca el espejo y la puerta. Hay algo oculto en el centro.",
+    mirror: "Examina el espejo, el reloj y el retrato. Los números forman 428.",
+    watch: "Observa las seis cámaras. La fecha está escondida en tres pistas.",
+    dolls: "Las muñecas tienen una secuencia. Recuerda el orden.",
+    hall: "Los números de las paredes forman el código final: 7314."
+  };
+  setMessage(hints[currentPage] || "No hay pistas disponibles.");
 }
 
-function enterGame() {
-  if ($("password").value.trim().toLowerCase() !== "cafe") {
-    $("gateError").textContent = "CONTRASEÑA INCORRECTA.";
-    scare("NO TIENES PERMISO PARA ENTRAR.");
-    return;
+/* =========================================
+   OBJETOS E INTERACCIONES
+========================================= */
+
+function interact(id) {
+  if (!gameStarted) return;
+
+  visitorClicks++;
+
+  if (currentPage === "main") {
+    if (id === "mainMirror") {
+      goSection("mirror");
+      return;
+    }
+    if (id === "mainEye") {
+      setMessage("El ojo se mueve cuando apartas la mirada.");
+      if (visitorClicks % 3 === 0) scare("TE ESTÁ MIRANDO.");
+      return;
+    }
+    if (id === "mainDoor") {
+      if (unlocked.hall) goSection("hall");
+      else {
+        setMessage("La puerta está cerrada. Primero debes explorar las otras habitaciones.");
+        scare("NO ES LA SALIDA.");
+      }
+      return;
+    }
   }
-  $("gate").style.display = "none";
-  gameStarted = true;
-  drawRoom();
-  startMusic();
-}
 
-$("password").addEventListener("keydown", event => {
-  if (event.key === "Enter") enterGame();
-});
+  if (currentPage === "mirror") {
+    if (id === "mirrorGlass") {
+      if (addItem("mirrorClue", "ESPEJO: 4")) {
+        setMessage("En el espejo aparece un número: 4. Tu reflejo sonríe.");
+      } else {
+        setMessage("Tu reflejo ya no está sonriendo.");
+      }
+      return;
+    }
 
-function startMusic() {
-  if (!musicFrame) {
-    musicFrame = document.createElement("iframe");
-    musicFrame.id = "hiddenMusic";
-    musicFrame.width = "1";
-    musicFrame.height = "1";
-    musicFrame.style.position = "absolute";
-    musicFrame.style.left = "-9999px";
-    musicFrame.allow = "autoplay";
-    musicFrame.src =
-      "https://www.youtube.com/embed/" + songId +
-      "?autoplay=1&loop=1&playlist=" + songId +
-      "&enablejsapi=1";
-    document.body.appendChild(musicFrame);
-  } else if (musicOn) {
-    musicFrame.contentWindow.postMessage(
-      JSON.stringify({event:"command",func:"playVideo",args:[]}), "*"
-    );
+    if (id === "clockGlass") {
+      if (addItem("clockClue", "RELOJ: 2")) {
+        setMessage("El reloj se detuvo en el número 2.");
+      } else {
+        setMessage("El reloj sigue detenido.");
+      }
+      return;
+    }
+
+    if (id === "photoGlass") {
+      if (addItem("photoClue", "RETRATO: 8")) {
+        setMessage("Detrás del retrato encuentras un 8 escrito con tinta roja.");
+      } else {
+        setMessage("La persona del retrato ya no está.");
+        if (visitorClicks % 2 === 0) scare("¿DÓNDE ESTÁ?");
+      }
+      return;
+    }
+
+    if (id === "mirrorDoor") {
+      if (!clues.mirrorClue || !clues.clockClue || !clues.photoClue) {
+        setMessage("La puerta necesita tres pistas. Busca por toda la habitación.");
+        return;
+      }
+
+      const code = prompt("INTRODUCE EL CÓDIGO DE TRES CIFRAS");
+      if (code === null) return;
+
+      if (code.trim() === "428") {
+        unlocked.watch = true;
+        setMessage("La cerradura se abre. La señal de las cámaras aparece.");
+        setTimeout(() => goSection("watch"), 1000);
+      } else {
+        loseLife("EL REFLEJO NO TE RECONOCE.");
+      }
+      return;
+    }
   }
-  musicOn = true;
-  $("controls").querySelectorAll(".gameButton")[1].textContent = "♫ SONIDO: ON";
-}
 
-function toggleMusic() {
-  musicOn = !musicOn;
-  if (musicFrame) {
-    musicFrame.contentWindow.postMessage(
-      JSON.stringify({
-        event:"command",
-        func: musicOn ? "playVideo" : "pauseVideo",
-        args:[]
-      }), "*"
-    );
+  if (currentPage === "watch") {
+    if (id.startsWith("cam")) {
+      const number = id.replace("cam", "");
+      if (number === "4") {
+        setMessage("CAM 04: hay una habitación llena de muñecas. Una de ellas se mueve.");
+        addItem("cameraClue", "CÁMARA 04");
+        unlocked.dolls = true;
+      } else if (number === "2") {
+        setMessage("CAM 02: una mano golpea el cristal desde el otro lado.");
+        scare("NO APAGUES LA CÁMARA.");
+      } else if (number === "6") {
+        setMessage("CAM 06: aparece una fecha escrita en la pared: 031026.");
+        addItem("dateClue", "FECHA: 031026");
+      } else {
+        setMessage("La cámara muestra una habitación vacía. Por un instante aparece una silueta.");
+      }
+      return;
+    }
+
+    if (id === "monitor") {
+      if (!clues.dateClue) {
+        setMessage("La pantalla pide una fecha. Busca entre las cámaras.");
+        return;
+      }
+
+      const code = prompt("INTRODUCE LA FECHA (DDMMAA)");
+      if (code === null) return;
+
+      if (code.trim() === "031026") {
+        unlocked.dolls = true;
+        setMessage("ACCESO CONCEDIDO. LA HABITACIÓN DE LAS MUÑECAS ESTÁ ABIERTA.");
+        setTimeout(() => goSection("dolls"), 1000);
+      } else {
+        loseLife("LA CÁMARA TE HA DETECTADO.");
+      }
+      return;
+    }
   }
-  if (!musicFrame && musicOn) startMusic();
-  $("controls").querySelectorAll(".gameButton")[1].textContent =
-    musicOn ? "♫ SONIDO: ON" : "♫ SONIDO: OFF";
-}
 
-function soundScare() {
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(90, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(850, ctx.currentTime + .25);
-    osc.frequency.exponentialRampToValueAtTime(65, ctx.currentTime + .8);
-    gain.gain.setValueAtTime(.001, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(.28, ctx.currentTime + .05);
-    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .9);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + .9);
-  } catch(e) {}
-}
+  if (currentPage === "dolls") {
+    if (id.startsWith("doll")) {
+      const selected = Number(id.replace("doll", ""));
+      const sequence = [2, 4, 1, 3];
 
-function scare(text) {
-  if (scareActive) return;
-  scareActive = true;
-  $("scareText").textContent = text;
-  $("scareFace").textContent = ["◉","ಠ","●","◕","◉"][Math.floor(Math.random()*5)];
-  $("overlay").style.display = "flex";
-  document.body.classList.add("scare");
-  soundScare();
-  setTimeout(() => {
-    $("overlay").style.display = "none";
-    document.body.classList.remove("scare");
-    scareActive = false;
-  }, 1500);
-}
+      if (selected === sequence[dollProgress]) {
+        dollProgress++;
+        setMessage("La muñeca gira la cabeza. " + dollProgress + " / 4");
 
-function loseLife(text) {
-  if (scareActive) return;
-  lives--;
-  $("lives").textContent = "♥ ".repeat(Math.max(0,lives)).trim() || "—";
-  scare(text);
-  if (lives <= 0) {
-    setTimeout(() => {
-      alert("NO TE QUEDAN VIDAS. EL ARCHIVO SE REINICIARÁ.");
-      restartGame();
-    }, 1650);
+        if (dollProgress === 4) {
+          unlocked.hall = true;
+          addItem("dollKey", "LLAVE DE PORCELANA");
+          setMessage("Las cuatro muñecas cierran los ojos. Una llave cae al suelo.");
+          setTimeout(() => goSection("hall"), 1200);
+        }
+      } else {
+        dollProgress = 0;
+        loseLife("LA MUÑECA INCORRECTA HA DESPERTADO.");
+        setMessage("La secuencia se ha reiniciado.");
+      }
+      return;
+    }
+  }
+
+  if (currentPage === "hall") {
+    if (id === "hallLeft") {
+      setMessage("Hay cuatro cifras escritas en la pared. No las olvides.");
+      return;
+    }
+
+    if (id === "hallRight") {
+      setMessage("Una sombra se esconde detrás de la pared.");
+      scare("YA ESTÁS MUY CERCA.");
+      return;
+    }
+
+    if (id === "hallDoor") {
+      const code = prompt("ÚLTIMO ACCESO — INTRODUCE EL CÓDIGO");
+      if (code === null) return;
+
+      if (code.trim() === "7314") {
+        setMessage("ARCHIVO DESBLOQUEADO.");
+        setTimeout(showEnding, 1000);
+      } else {
+        loseLife("NO DEBISTE INTENTAR ABRIRLO.");
+      }
+      return;
+    }
   }
 }
 
-function restartGame() {
-  room = 1;
-  lives = 3;
-  inventory = [];
-  clues = {};
-  history = [];
-  typingStarted = false;
-  $("letterScreen").style.display = "none";
-  $("gate").style.display = "flex";
-  $("password").value = "";
-  $("gateError").textContent = "";
-  gameStarted = false;
-  drawRoom();
-}
+/* Inicializa la portada visual antes de comenzar */
+drawPage();
+</script>
 
-const letter = `Quiero tenerte por el resto de mi vida.
+<script>
+/* =====================================
+   PARTE 3 — SONIDO, SUSTOS Y FINAL
+===================================== */
+
+let timerInterval = null;
+let typingInterval = null;
+let ambientTimeout = null;
+let scareTimeout = null;
+let musicFrame = null;
+let audioContext = null;
+let scareInProgress = false;
+
+const YOUTUBE_ID = "vbLLon6_PI4";
+
+const finalLetter = `Quiero tenerte por el resto de mi vida.
 
 Quiero que me pertenezcas tanto que tengas que depender de mí para existir. Quiero ser la única persona a la que necesites, la única voz que quieras escuchar y el único lugar al que puedas regresar. No quiero que haya nadie más ocupando ese espacio que debería ser mío. Quiero que seas solamente mío.
 
@@ -761,48 +1048,409 @@ Aunque tenga que aprender a reconocerte por el sonido de tus huesos, aunque tu n
 
 (･–･) (･◡･)/`;
 
-function showEnding() {
-  $("game").style.display = "none";
-  $("letterScreen").style.display = "flex";
-  if (!typingStarted) {
-    typingStarted = true;
-    typeLetter();
-  }
-  updateTimer();
-  setInterval(updateTimer, 1000);
+
+/* ---------- MÚSICA DE YOUTUBE ---------- */
+
+function createMusic() {
+  if (musicFrame) return;
+
+  musicFrame = document.createElement("iframe");
+  musicFrame.src =
+    "https://www.youtube.com/embed/" + YOUTUBE_ID +
+    "?enablejsapi=1&autoplay=1&loop=1&playlist=" + YOUTUBE_ID +
+    "&controls=0&playsinline=1";
+
+  musicFrame.allow = "autoplay; encrypted-media";
+  musicFrame.style.position = "fixed";
+  musicFrame.style.width = "1px";
+  musicFrame.style.height = "1px";
+  musicFrame.style.opacity = "0";
+  musicFrame.style.pointerEvents = "none";
+  musicFrame.style.left = "-10px";
+  musicFrame.style.bottom = "-10px";
+
+  document.body.appendChild(musicFrame);
 }
 
-function typeLetter() {
-  const target = $("letterText");
-  target.textContent = "";
-  let index = 0;
-  function typeNext() {
-    if (index < letter.length) {
-      target.textContent += letter.charAt(index);
-      index++;
-      setTimeout(typeNext, 32);
-    }
-  }
-  typeNext();
+function musicCommand(command) {
+  if (!musicFrame || !musicFrame.contentWindow) return;
+
+  musicFrame.contentWindow.postMessage(
+    JSON.stringify({
+      event: "command",
+      func: command,
+      args: []
+    }),
+    "*"
+  );
 }
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+
+  if (musicEnabled) {
+    createMusic();
+    musicCommand("playVideo");
+    setMessage("La música ha vuelto a sonar...");
+  } else {
+    musicCommand("pauseVideo");
+    setMessage("El silencio también puede ser peligroso.");
+  }
+}
+
+
+/* ---------- SONIDOS DE LOS SUSTOS ---------- */
+
+function playScareSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!audioContext) audioContext = new AudioCtx();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const ctx = audioContext;
+    const now = ctx.currentTime;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(110, now);
+    oscillator.frequency.exponentialRampToValueAtTime(950, now + 0.12);
+    oscillator.frequency.exponentialRampToValueAtTime(65, now + 0.65);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.32, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.8);
+
+  } catch (error) {
+    console.log("Audio no disponible");
+  }
+}
+
+
+/* ---------- IMAGEN DEL SUSTO ---------- */
+
+function scareFace() {
+  const faces = [
+    `<svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+      <rect width="500" height="600" fill="#050000"/>
+      <ellipse cx="250" cy="300" rx="180" ry="250" fill="#d8d0c4"/>
+      <path d="M80 190 Q250 -20 420 190 L390 100 Q250 -30 110 100Z" fill="#090606"/>
+      <ellipse cx="175" cy="250" rx="45" ry="65" fill="#080000"/>
+      <ellipse cx="325" cy="250" rx="45" ry="65" fill="#080000"/>
+      <circle cx="175" cy="260" r="15" fill="#a00000"/>
+      <circle cx="325" cy="260" r="15" fill="#a00000"/>
+      <path d="M145 420 Q250 540 355 420 Q250 455 145 420" fill="#160000"/>
+      <path d="M180 425 L200 475 L220 430 L245 490 L270 430 L300 475 L325 425" fill="#eee"/>
+      <path d="M100 160 Q250 80 400 160" stroke="#100" stroke-width="20" fill="none"/>
+    </svg>`,
+
+    `<svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+      <rect width="500" height="600" fill="#000"/>
+      <path d="M60 600 Q30 300 110 100 Q250 -30 390 100 Q470 300 440 600Z" fill="#c8c0b6"/>
+      <path d="M80 210 Q170 120 230 230 Q170 280 80 210" fill="#090000"/>
+      <path d="M270 230 Q330 120 420 210 Q330 280 270 230" fill="#090000"/>
+      <circle cx="160" cy="215" r="18" fill="#fff"/>
+      <circle cx="340" cy="215" r="18" fill="#fff"/>
+      <ellipse cx="250" cy="400" rx="80" ry="120" fill="#080000"/>
+      <path d="M180 350 L210 400 L230 350 L250 410 L280 350 L310 400" stroke="#eee" stroke-width="12" fill="none"/>
+    </svg>`
+  ];
+
+  return faces[Math.floor(Math.random() * faces.length)];
+}
+
+
+/* ---------- JUMPSCARE ---------- */
+
+function scare(message = "NO DEBISTE MIRAR.") {
+  if (scareInProgress) return;
+
+  scareInProgress = true;
+
+  const screen = document.getElementById("scareScreen");
+  const picture = document.getElementById("scareImage");
+  const caption = document.getElementById("scareCaption");
+
+  if (!screen || !picture || !caption) {
+    scareInProgress = false;
+    return;
+  }
+
+  picture.innerHTML = scareFace();
+  caption.textContent = message;
+
+  screen.style.display = "flex";
+  screen.style.zIndex = "99999";
+  screen.style.background = "#050000";
+
+  document.body.classList.add("flash");
+  playScareSound();
+
+  setTimeout(() => {
+    document.body.classList.remove("flash");
+  }, 300);
+
+  scareTimeout = setTimeout(() => {
+    screen.style.display = "none";
+    scareInProgress = false;
+  }, 1450);
+}
+
+
+/* ---------- VIDAS ---------- */
+
+function loseLife(message = "HAS COMETIDO UN ERROR.") {
+  if (!gameStarted || scareInProgress) return;
+
+  lives = Math.max(0, lives - 1);
+
+  updateLives();
+
+  const sideLives = document.getElementById("sideLives");
+  if (sideLives) sideLives.textContent = "♥ ".repeat(lives);
+
+  scare(message);
+
+  if (lives <= 0) {
+    setTimeout(() => {
+      restartGame();
+    }, 1900);
+  }
+}
+
+
+/* ---------- ENTRAR AL JUEGO ---------- */
+
+function enterGame() {
+  const passwordInput = document.getElementById("password");
+  const error = document.getElementById("gateError");
+  const startScreen = document.getElementById("startScreen");
+  const site = document.getElementById("site");
+
+  const enteredPassword = passwordInput.value.trim().toLowerCase();
+
+  if (enteredPassword !== "cafe") {
+    error.textContent = "INCORRECTO. ALGO TE ESTÁ OBSERVANDO.";
+    scare("ESA NO ES LA PALABRA CORRECTA.");
+
+    passwordInput.value = "";
+    return;
+  }
+
+  gameStarted = true;
+
+  startScreen.style.display = "none";
+  site.style.display = "block";
+
+  createMusic();
+
+  if (musicEnabled) {
+    musicCommand("playVideo");
+  }
+
+  drawPage();
+  setMessage("Has entrado. No estás sola aquí.");
+
+  startAmbientScares();
+}
+
+
+/* ---------- SUSTOS ALEATORIOS ---------- */
+
+function startAmbientScares() {
+  clearTimeout(ambientTimeout);
+
+  function scheduleNextScare() {
+    if (!gameStarted || currentPage === "ending") return;
+
+    const delay = 35000 + Math.random() * 45000;
+
+    ambientTimeout = setTimeout(() => {
+      if (
+        gameStarted &&
+        !scareInProgress &&
+        currentPage !== "ending"
+      ) {
+        const messages = [
+          "NO ESTÁS SOLA.",
+          "ALGUIEN TE ESTÁ MIRANDO.",
+          "NO TE DES LA VUELTA.",
+          "¿LO HAS VISTO?",
+          "NO DEBISTE ENTRAR.",
+          "SIGUE MIRANDO LA PANTALLA."
+        ];
+
+        scare(messages[Math.floor(Math.random() * messages.length)]);
+      }
+
+      scheduleNextScare();
+
+    }, delay);
+  }
+
+  scheduleNextScare();
+}
+
+
+/* ---------- CONTADOR DE TIEMPO ---------- */
 
 function updateTimer() {
-  const start = new Date(2026, 9, 3, 0, 0, 0);
-  const now = new Date();
-  let seconds = Math.max(0, Math.floor((now - start) / 1000));
-  const days = Math.floor(seconds / 86400);
-  seconds %= 86400;
-  const hours = Math.floor(seconds / 3600);
-  seconds %= 3600;
-  const minutes = Math.floor(seconds / 60);
-  seconds %= 60;
-  $("timer").textContent =
-    days + " días · " +
-    String(hours).padStart(2,"0") + ":" +
-    String(minutes).padStart(2,"0") + ":" +
-    String(seconds).padStart(2,"0");
-}
-</script>
+  const timer = document.getElementById("timer");
+  if (!timer) return;
 
+  const startDate = new Date(2026, 9, 3, 0, 0, 0);
+  const now = new Date();
+
+  let difference = Math.max(0, now - startDate);
+
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  timer.innerHTML =
+    `<div style="font-size:13px;letter-spacing:3px;margin-bottom:10px">
+      Tiempo sintiéndome viva
+    </div>
+    <div style="font-size:22px;color:#b99b9b">
+      ${days} días
+    </div>
+    <div style="font-size:17px;margin-top:5px">
+      ${hours} horas · ${minutes} minutos · ${seconds} segundos
+    </div>`;
+}
+
+
+/* ---------- FINAL Y CARTA ---------- */
+
+function showEnding() {
+  gameStarted = false;
+
+  clearTimeout(ambientTimeout);
+  clearInterval(timerInterval);
+  clearInterval(typingInterval);
+
+  const site = document.getElementById("site");
+  const ending = document.getElementById("endingScreen");
+  const letter = document.getElementById("letterText");
+  const cursor = document.getElementById("cursor");
+
+  if (site) site.style.display = "none";
+  if (ending) ending.style.display = "flex";
+
+  if (letter) {
+    letter.textContent = "";
+    letter.style.whiteSpace = "pre-wrap";
+    letter.style.textAlign = "left";
+    letter.style.lineHeight = "1.9";
+  }
+
+  if (cursor) cursor.style.display = "inline";
+
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+
+  let position = 0;
+
+  typingInterval = setInterval(() => {
+    if (position >= finalLetter.length) {
+      clearInterval(typingInterval);
+      return;
+    }
+
+    letter.textContent += finalLetter.charAt(position);
+    position++;
+
+    if (letter.parentElement) {
+      letter.parentElement.scrollTop =
+        letter.parentElement.scrollHeight;
+    }
+  }, 32);
+}
+
+
+/* ---------- REINICIAR TODO ---------- */
+
+function restartGame() {
+  clearTimeout(ambientTimeout);
+  clearTimeout(scareTimeout);
+  clearInterval(timerInterval);
+  clearInterval(typingInterval);
+
+  gameStarted = false;
+  scareInProgress = false;
+
+  lives = 3;
+  inventory = [];
+  clues = {};
+  historyPages = [];
+
+  unlocked = {
+    mirror: true,
+    watch: false,
+    dolls: false,
+    hall: false
+  };
+
+  dollSequence = [];
+  dollProgress = 0;
+  visitorClicks = 0;
+
+  currentPage = "main";
+
+  const ending = document.getElementById("endingScreen");
+  const scareScreen = document.getElementById("scareScreen");
+  const startScreen = document.getElementById("startScreen");
+  const site = document.getElementById("site");
+  const passwordInput = document.getElementById("password");
+  const error = document.getElementById("gateError");
+
+  if (ending) ending.style.display = "none";
+  if (scareScreen) scareScreen.style.display = "none";
+  if (startScreen) startScreen.style.display = "flex";
+  if (site) site.style.display = "block";
+
+  if (passwordInput) passwordInput.value = "";
+  if (error) error.textContent = "";
+
+  if (musicFrame) {
+    musicCommand("pauseVideo");
+  }
+
+  updateLives();
+
+  const sideLives = document.getElementById("sideLives");
+  if (sideLives) sideLives.textContent = "♥ ♥ ♥";
+
+  const letter = document.getElementById("letterText");
+  if (letter) letter.textContent = "";
+
+  const timer = document.getElementById("timer");
+  if (timer) timer.textContent = "";
+
+  drawPage();
+  setMessage("El juego ha vuelto a comenzar.");
+}
+
+
+/* ---------- INICIALIZACIÓN ---------- */
+
+drawPage();
+</script>
+  
 </body>
 </html>
