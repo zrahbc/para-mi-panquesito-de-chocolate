@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>??? — archivo desconocido</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #090909;
+  --panel: #111;
+  --text: #c9c6bf;
+  --muted: #77736d;
+  --red: #762626;
+  --line: #393633;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 35%, #202020 0%, #0b0b0b 55%, #030303 100%);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .12;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(255,255,255,.08) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 19;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+button, input { font: inherit; }
+
+button {
+  color: var(--text);
+  background: #111;
+  border: 1px solid #514b45;
+  padding: 11px 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  color: #fff;
+  border-color: #a19a8e;
+  background: #211f1d;
+  box-shadow: 0 0 14px #ffffff12;
+}
+
+input {
+  color: #e1ddd5;
+  background: #080808;
+  border: 1px solid #625b52;
+  padding: 12px;
+  width: min(100%, 260px);
+  outline: none;
+  text-align: center;
+  letter-spacing: 4px;
+}
+
+input:focus { border-color: #aaa096; }
+
+#app {
+  width: min(100% - 28px, 940px);
+  margin: auto;
+  min-height: 100vh;
+  padding: 30px 0 55px;
+  position: relative;
+  z-index: 2;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  color: #77716a;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.screen {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px 12px;
+}
+
+.panel {
+  width: min(100%, 760px);
+  background: linear-gradient(145deg, #151515, #0b0b0b);
+  border: 1px solid #393633;
+  padding: clamp(20px, 5vw, 42px);
+  box-shadow: 0 18px 60px #000b, inset 0 0 35px #ffffff05;
+}
+
+h1, h2, h3 {
+  font-family: 'Special Elite', monospace;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+h1 { font-size: clamp(25px, 6vw, 43px); }
+h2 { font-size: clamp(20px, 4vw, 28px); }
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.red { color: #a34b4b; }
+.rule { height: 1px; background: var(--line); margin: 22px 0; }
+.hidden { display: none !important; }
+
+#gameHeader {
+  display: none;
+  margin: 22px 0 12px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #9b958c;
+  font-size: 12px;
+}
+
+#scene {
+  min-height: 460px;
+  position: relative;
+  border: 1px solid #48423c;
+  background:
+    radial-gradient(ellipse at 50% 40%, #292725 0%, #151413 52%, #080808 100%);
+  box-shadow: inset 0 0 80px #000, 0 20px 50px #0008;
+  overflow: hidden;
+}
+
+.room {
+  min-height: 460px;
+  position: relative;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.room-title {
+  color: #9d968b;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.room-desc {
+  max-width: 580px;
+  color: #88827a;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 auto 22px;
+}
+
+.objects {
+  width: min(100%, 600px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px auto;
+}
+
+.object {
+  min-height: 110px;
+  padding: 14px 8px;
+  border: 1px solid #393530;
+  background: #0b0b0b99;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #aaa49a;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.object:hover { border-color: #8a8175; background: #201e1b; }
+.object .symbol { font-size: 28px; color: #827b71; }
+.object.found { border-color: #66534a; color: #b5a99b; }
+
+.clue {
+  width: min(100%, 520px);
+  padding: 14px;
+  margin: 10px auto;
+  background: #070707;
+  border: 1px dashed #514a43;
+  color: #b7afa3;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.puzzle {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lives { color: #b36a6a; letter-spacing: 5px; }
+#message { min-height: 26px; color: #a89f92; font-size: 12px; margin-top: 12px; }
+
+#jumpscare {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #eee;
+  font-family: 'Special Elite', monospace;
+}
+
+#jumpscare.show { display: flex; animation: flash .16s steps(2) 5; }
+
+.scare-face {
+  font-size: clamp(90px, 25vw, 230px);
+  color: #a8a29a;
+  text-shadow: 0 0 25px #8d0000, 8px 0 #500, -8px 0 #222;
+  transform: scaleY(1.2);
+}
+
+.scare-caption {
+  position: absolute;
+  bottom: 14%;
+  font-size: 15px;
+  letter-spacing: 5px;
+  color: #b33c3c;
+}
+
+@keyframes flash {
+  0% { background: #000; }
+  50% { background: #5b0000; }
+  100% { background: #000; }
+}
+
+.glitch { animation: glitch .2s steps(2) 4; }
+@keyframes glitch {
+  0% { transform: translate(0); filter: none; }
+  25% { transform: translate(5px,-2px); filter: contrast(2); }
+  50% { transform: translate(-5px,2px); filter: hue-rotate(90deg); }
+  75% { transform: translate(2px,4px); }
+}
+
+#musicControls {
+  display: none;
+  margin: 14px 0 0;
+  text-align: right;
+  color: #827c73;
+  font-size: 11px;
+}
+
+#musicControls button { padding: 6px 10px; font-size: 11px; }
+#volume { width: 90px; vertical-align: middle; }
+
+#player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  bottom: -10px;
+  opacity: .01;
+  pointer-events: none;
+}
+
+#finalLayout {
+  display: none;
+  width: 100%;
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 25px;
+}
+
+#letterPanel {
+  flex: 1.5;
+  min-width: 0;
+  text-align: left;
+  background: #111;
+  border: 1px solid #4b4540;
+  padding: clamp(18px, 4vw, 30px);
+  box-shadow: inset 0 0 35px #000;
+}
+
+.terminal-bar {
+  border-bottom: 1px solid #514b45;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  color: #817a70;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#letterText {
+  white-space: pre-wrap;
+  color: #c7c0b5;
+  font-family: 'Special Elite', monospace;
+  font-size: 15px;
+  line-height: 1.9;
+  min-height: 350px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 17px;
+  background: #b8b1a5;
+  vertical-align: middle;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+#clockPanel {
+  flex: 1;
+  min-width: 220px;
+  align-self: flex-start;
+  text-align: center;
+  background: linear-gradient(#171615, #090909);
+  border: 1px solid #514a41;
+  padding: 22px 14px;
+  box-shadow: inset 0 0 25px #000;
+}
+
+.clock-label {
+  color: #9d9588;
+  font-family: 'Special Elite', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.clock-face {
+  border: 1px solid #655c50;
+  background: #080808;
+  padding: 17px 8px;
+  color: #c6b9a5;
+  box-shadow: 0 0 18px #000;
+}
+
+.clock-number {
+  display: block;
+  font-size: clamp(20px, 4vw, 29px);
+  color: #c7b9a5;
+  text-shadow: 0 0 9px #b19a76;
+}
+
+.clock-unit {
+  display: block;
+  font-size: 10px;
+  color: #777064;
+  margin: 5px 0 12px;
+  letter-spacing: 2px;
+}
+
+.clock-date {
+  font-size: 11px;
+  color: #81786c;
+  margin-top: 14px;
+}
+
+#restartButton { margin-top: 18px; }
+
+@media (max-width: 620px) {
+  #app { width: min(100% - 18px, 940px); padding-top: 18px; }
+  .objects { grid-template-columns: repeat(2, 1fr); }
+  #scene, .room { min-height: 500px; }
+  #finalLayout { flex-direction: column; }
+  #clockPanel { width: 100%; order: -1; }
+  #letterText { font-size: 14px; min-height: 250px; }
+  .topline { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<div id="app">
+  <div class="topline">
+    <span>ARCHIVO // SIN IDENTIFICAR</span>
+    <span id="systemStatus">CONEXIÓN INESTABLE</span>
+  </div>
+
+  <section id="gate" class="screen">
+    <div class="panel">
+      <p class="small">SISTEMA DE ACCESO // 00:00</p>
+      <h1>¿QUIÉN ESTÁ AHÍ?</h1>
+      <div class="rule"></div>
+      <p class="small">Se ha encontrado un archivo protegido.</p>
+      <p class="small">Introduce la contraseña para continuar.</p>
+      <form id="passwordForm">
+        <input id="password" type="password" placeholder="••••" autocomplete="off">
+        <br><br>
+        <button type="submit">ABRIR ARCHIVO</button>
+      </form>
+      <p id="gateMessage" class="small red"></p>
+      <p class="small">NO CIERRES ESTA VENTANA.</p>
+    </div>
+  </section>
+
+  <div id="gameHeader">
+    <span id="levelLabel">ARCHIVO 01</span>
+    <span class="lives" id="lives">♥ ♥ ♥</span>
+  </div>
+
+  <section id="scene" class="hidden"></section>
+
+  <div id="message"></div>
+
+  <div id="musicControls">
+    <button id="musicToggle">PAUSAR MÚSICA</button>
+    <label for="volume">VOLUMEN</label>
+    <input id="volume" type="range" min="0" max="100" value="45">
+  </div>
+
+  <section id="finalLayout">
+    <div id="letterPanel">
+      <div class="terminal-bar">SYSTEM TERMINAL — UNKNOWN FILE / CONFESIÓN.TXT</div>
+      <div id="letterText"></div><span class="cursor" id="cursor"></span>
+    </div>
+
+    <aside id="clockPanel">
+      <div class="clock-label">Tiempo sintiéndome viva</div>
+      <div class="clock-face">
+        <span class="clock-number" id="days">000</span>
+        <span class="clock-unit">DÍAS</span>
+        <span class="clock-number" id="hours">00</span>
+        <span class="clock-unit">HORAS</span>
+        <span class="clock-number" id="minutes">00</span>
+        <span class="clock-unit">MINUTOS</span>
+        <span class="clock-number" id="seconds">00</span>
+        <span class="clock-unit">SEGUNDOS</span>
+      </div>
+      <div class="clock-date">03 . 10 . 2026</div>
+      <p class="small">EL TIEMPO SIGUE CONTANDO.</p>
+    </aside>
+  </section>
+
+  <div id="restartArea" class="hidden" style="text-align:center">
+    <button id="restartButton">VOLVER A EMPEZAR</button>
+  </div>
+</div>
+
+<div id="jumpscare">
+  <div class="scare-face" id="scareFace">◉</div>
+  <div class="scare-caption" id="scareCaption">NO DEBISTE MIRAR.</div>
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN
+   ===================================================== */
+
+const PASSWORD = "cafe";
+const YOUTUBE_VIDEO_ID = "vbLLon6_PI4";
+const START_DATE = new Date(2026, 9, 3, 0, 0, 0);
+
+const LETTER = `Quiero tenerte por el resto de mi vida.
+
+Quiero que me pertenezcas tanto que tengas que depender de mí para existir. Quiero ser la única persona a la que necesites, la única voz que quieras escuchar y el único lugar al que puedas regresar. No quiero que haya nadie más ocupando ese espacio que debería ser mío. Quiero que seas solamente mío.
+
+Quisiera que, poco a poco, el mundo dejara de importarte. Que no necesitaras buscar cariño en ninguna otra parte porque yo estaría aquí, dándote todo lo que pudiera. Que mi presencia se volviera tan necesaria para ti que incluso en mi ausencia siguieras sintiéndome cerca.
+
+A veces quisiera que nuestros cuerpos dejaran de ser dos cosas separadas. Que nuestros huesos aprendieran a reconocerse, que nuestras venas se entrelazaran y que nuestros corazones latieran al mismo ritmo, hasta que fuera imposible distinguir cuál de los dos está sintiendo.
+
+Quisiera esconder cada pequeño recuerdo tuyo debajo de mi piel, conservar tu existencia dentro de mí como algo que jamás pudiera perder. Incluso si tuviera que abrir mi propio pecho para encontrar un lugar donde guardarte, seguiría pensando que no existe nada más hermoso que tenerte tan cerca.
+
+No quiero que seas solamente alguien que está a mi lado. Quiero que seas parte de mí, incluso en los lugares donde nadie más podría encontrarte.
+
+Y si alguna vez intentaras alejarte, me aterraría pensar que podrías aprender a vivir sin mí. No soportaría convertirme en un recuerdo que puedas dejar atrás. Quiero estar tan profundamente unido a ti que ni siquiera el tiempo pueda separarnos.
+
+No quiero compartirte. No quiero perderte. No quiero que exista una versión de tu vida en la que yo no esté.
+
+Quiero tenerte para siempre.
+
+Aunque tenga que aprender a reconocerte por el sonido de tus huesos, aunque tu nombre termine escrito debajo de mi piel, aunque nuestros cuerpos ya no recuerden dónde termina uno y comienza el otro.
+
+¿No sería maravilloso dejar de estar separados?
+
+(･–･) \\(･◡･)/`;
+
+/* =====================================================
+   ESTADO DEL JUEGO
+   ===================================================== */
+
+let lives = 3;
+let currentLevel = 1;
+let foundClues = [];
+let musicPlaying = false;
+let playerReady = false;
+let ytPlayer = null;
+let letterTimer = null;
+let clockTimer = null;
+
+const gate = document.getElementById("gate");
+const scene = document.getElementById("scene");
+const gameHeader = document.getElementById("gameHeader");
+const message = document.getElementById("message");
+const musicControls = document.getElementById("musicControls");
+const finalLayout = document.getElementById("finalLayout");
+const restartArea = document.getElementById("restartArea");
+
+/* =====================================================
+   MÚSICA DE YOUTUBE
+   ===================================================== */
+
+function loadYouTubePlayer() {
+  if (window.YT && window.YT.Player) {
+    createPlayer();
+    return;
+  }
+
+  if (!document.getElementById("youtube-api")) {
+    const tag = document.createElement("script");
+    tag.id = "youtube-api";
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+}
+
+window.onYouTubeIframeAPIReady = function() {
+  createPlayer();
+};
+
+function createPlayer() {
+  if (ytPlayer) return;
+
+  ytPlayer = new YT.Player("player", {
+    height: "1",
+    width: "1",
+    videoId: YOUTUBE_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YOUTUBE_VIDEO_ID,
+      playsinline: 1
+    },
+    events: {
+      onReady: function(event) {
+        playerReady = true;
+        event.target.setVolume(45);
+      }
+    }
+  });
+}
+
+function startMusic() {
+  loadYouTubePlayer();
+
+  let attempts = 0;
+  const tryPlay = setInterval(() => {
+    attempts++;
+
+    if (playerReady && ytPlayer) {
+      ytPlayer.setVolume(Number(document.getElementById("volume").value));
+      ytPlayer.playVideo();
+      musicPlaying = true;
+      document.getElementById("musicToggle").textContent = "PAUSAR MÚSICA";
+      clearInterval(tryPlay);
+    }
+
+    if (attempts > 20) clearInterval(tryPlay);
+  }, 400);
+
+  musicControls.style.display = "block";
+}
+
+document.getElementById("musicToggle").addEventListener("click", () => {
+  if (!ytPlayer || !playerReady) return;
+
+  if (musicPlaying) {
+    ytPlayer.pauseVideo();
+    musicPlaying = false;
+    document.getElementById("musicToggle").textContent = "REPRODUCIR MÚSICA";
+  } else {
+    ytPlayer.playVideo();
+    musicPlaying = true;
+    document.getElementById("musicToggle").textContent = "PAUSAR MÚSICA";
+  }
+});
+
+document.getElementById("volume").addEventListener("input", e => {
+  if (ytPlayer && playerReady) ytPlayer.setVolume(Number(e.target.value));
+});
+
+/* =====================================================
+   ACCESO
+   ===================================================== */
+
+document.getElementById("passwordForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const entered = document.getElementById("password").value.trim().toLowerCase();
+
+  if (entered === PASSWORD) {
+    gate.classList.add("hidden");
+    gameHeader.style.display = "flex";
+    scene.classList.remove("hidden");
+    startMusic();
+    renderLevel1();
+  } else {
+    document.getElementById("gateMessage").textContent = "CONTRASEÑA INCORRECTA.";
+    scare("NO ERES QUIEN ESPERÁBAMOS.");
+  }
+});
+
+/* =====================================================
+   VIDAS Y SUSTOS
+   ===================================================== */
+
+function updateLives() {
+  document.getElementById("lives").textContent =
+    "♥ ".repeat(lives) + "♡ ".repeat(3 - lives);
+}
+
+function scare(text = "NO DEBISTE HACER ESO.") {
+  const overlay = document.getElementById("jumpscare");
+  document.getElementById("scareCaption").textContent = text;
+
+  const faces = ["◉", "●", "◉̸", "ಠ", "◕", "⦿"];
+  document.getElementById("scareFace").textContent =
+    faces[Math.floor(Math.random() * faces.length)];
+
+  overlay.classList.add("show");
+  scene.classList.add("glitch");
+
+  /* Sonido de susto generado localmente */
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(90, audio.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(700, audio.currentTime + .12);
+    oscillator.frequency.exponentialRampToValueAtTime(45, audio.currentTime + .55);
+
+    gain.gain.setValueAtTime(.0001, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.18, audio.currentTime + .03);
+    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .65);
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + .7);
+  } catch (err) {}
+
+  setTimeout(() => {
+    overlay.classList.remove("show");
+    scene.classList.remove("glitch");
+  }, 1000);
+}
+
+function loseLife(reason) {
+  lives--;
+  updateLives();
+  scare(reason);
+
+  if (lives <= 0) {
+    setTimeout(gameOver, 1100);
+  }
+}
+
+function gameOver() {
+  clearInterval(letterTimer);
+
+  scene.innerHTML = `
+    <div class="room">
+      <p class="room-title red">ERROR CRÍTICO</p>
+      <h1>SE HA INTERRUMPIDO LA CONEXIÓN.</h1>
+      <p class="room-desc">No quedan intentos. El archivo se ha cerrado y todo el progreso se ha perdido.</p>
+      <p class="small">INICIANDO REINICIO...</p>
+      <button onclick="fullRestart()">REINICIAR DESDE EL PRINCIPIO</button>
+    </div>`;
+  restartArea.classList.add("hidden");
+}
+
+/* =====================================================
+   UTILIDADES
+   ===================================================== */
+
+function setLevel(number, title) {
+  currentLevel = number;
+  document.getElementById("levelLabel").textContent =
+    "ARCHIVO 0" + number + " // " + title;
+  updateLives();
+  message.textContent = "";
+}
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function checkAnswer(inputId, answer, success, failureText) {
+  const value = document.getElementById(inputId).value.trim().toLowerCase();
+
+  if (value === answer.toLowerCase()) {
+    success();
+  } else {
+    showMessage("RESPUESTA INCORRECTA.");
+    loseLife(failureText);
+  }
+}
+
+/* =====================================================
+   NIVEL 1 — LA HABITACIÓN
+   ===================================================== */
+
+function renderLevel1() {
+  setLevel(1, "LA HABITACIÓN");
+
+  foundClues = [];
+
+  scene.innerHTML = `
+    <div class="room">
+      <div class="room-title">HABITACIÓN 01 — 03:17 AM</div>
+      <h2>LA HABITACIÓN VACÍA</h2>
+      <p class="room-desc">
+        Hay polvo en todas partes. Una luz parpadea en el techo.
+        Alguien ha dejado tres cosas sobre los muebles.
+        Encuentra lo que falta. No abras el cajón.
+      </p>
+
+      <div class="objects">
+        <button class="object" id="mirror">
+          <span class="symbol">▧</span>
+          ESPEJO
+        </button>
+        <button class="object" id="clockObject">
+          <span class="symbol">◷</span>
+          RELOJ
+        </button>
+        <button class="object" id="photo">
+          <span class="symbol">▣</span>
+          FOTOGRAFÍA
+        </button>
+        <button class="object" id="drawer">
+          <span class="symbol">▤</span>
+          CAJÓN
+        </button>
+        <button class="object" id="door">
+          <span class="symbol">▯</span>
+          PUERTA
+        </button>
+        <button class="object" id="dark">
+          <span class="symbol">◌</span>
+          OSCURIDAD
+        </button>
+      </div>
+
+      <div id="clueBox" class="clue">PISTAS ENCONTRADAS: 0 / 3</div>
+
+      <div class="puzzle">
+        <p class="small">INTRODUCE EL CÓDIGO DE TRES CIFRAS.</p>
+        <input id="answer1" type="text" inputmode="numeric" maxlength="3" placeholder="___">
+        <button id="submit1">DESBLOQUEAR</button>
+      </div>
+    </div>`;
+
+  document.getElementById("mirror").onclick = () => findClue("mirror", "En el espejo hay un número escrito al revés: **4**.");
+  document.getElementById("clockObject").onclick = () => findClue("clockObject", "El reloj está detenido. Sus agujas señalan el número **2**.");
+  document.getElementById("photo").onclick = () => findClue("photo", "Detrás de la fotografía alguien escribió: **8**.");
+  document.getElementById("drawer").onclick = () => loseLife("NO TENÍAS QUE ABRIRLO.");
+  document.getElementById("door").onclick = () => showMessage("La puerta no se mueve. Todavía no.");
+  document.getElementById("dark").onclick = () => {
+    showMessage("Hay algo respirando en la oscuridad.");
+    scare("NO ESTÁS SOLA.");
+  };
+
+  document.getElementById("submit1").onclick = () => {
+    if (foundClues.length < 3) {
+      showMessage("AÚN TE FALTAN PISTAS.");
+      return;
+    }
+    checkAnswer("answer1", "428", () => {
+      renderLevel2();
+    }, "LA PUERTA SE HA CERRADO DETRÁS DE TI.");
+  };
+}
+
+function findClue(id, text) {
+  if (!foundClues.includes(id)) {
+    foundClues.push(id);
+    const object = document.getElementById(id);
+    object.classList.add("found");
+    object.textContent = "✓ " + object.textContent;
+  }
+
+  document.getElementById("clueBox").innerHTML =
+    "PISTAS ENCONTRADAS: " + foundClues.length + " / 3<br>" + text;
+
+  if (foundClues.length === 3) {
+    document.getElementById("clueBox").innerHTML +=
+      "<br><br>LOS NÚMEROS DEBEN LEERSE EN ESTE ORDEN: ESPEJO, RELOJ, FOTOGRAFÍA.";
+  }
+}
+
+/* =====================================================
+   NIVEL 2 — LA PUERTA
+   ===================================================== */
+
+function renderLevel2() {
+  setLevel(2, "LA PUERTA");
+
+  scene.innerHTML = `
+    <div class="room">
+      <div class="room-title">PASILLO 02 — SIN SALIDA</div>
+      <h2>LA PUERTA CON SEIS CERRADURAS</h2>
+      <p class="room-desc">
+        El pasillo parece mucho más largo de lo que debería.
+        En la puerta hay una inscripción. La pintura está húmeda,
+        aunque nadie ha estado aquí durante años.
+      </p>
+
+      <div class="clue">
+        <p>«EL DÍA EN QUE TODO CAMBIÓ SIGUE ESCRITO AQUÍ.</p>
+        <p>NO BUSQUES EL MES. NO BUSQUES EL AÑO.</p>
+        <p>RECUERDA EL DÍA EN QUE EMPEZÓ TODO.»</p>
+        <p class="red">FORMATO: DDMMYY</p>
+      </div>
+
+      <div class="puzzle">
+        <p class="small">INTRODUCE LA FECHA DE SEIS CIFRAS.</p>
+        <input id="answer2" type="text" inputmode="numeric" maxlength="6" placeholder="DDMMYY">
+        <button id="submit2">GIRAR CERRADURAS</button>
+      </div>
+      <p class="small">Se escucha un golpe al otro lado de la puerta.</p>
+    </div>`;
+
+  document.getElementById("submit2").onclick = () => {
+    checkAnswer("answer2", "031026", () => {
+      scare("LA PUERTA TE ESTABA ESPERANDO.");
+      setTimeout(renderLevel3, 1100);
+    }, "ALGO HA GOLPEADO DESDE EL OTRO LADO.");
+  };
+}
+
+/* =====================================================
+   NIVEL 3 — LOS SÍMBOLOS
+   ===================================================== */
+
+function renderLevel3() {
+  setLevel(3, "EL MENSAJE");
+
+  foundClues = [];
+
+  scene.innerHTML = `
+    <div class="room">
+      <div class="room-title">ARCHIVO 03 — MENSAJE CORRUPTO</div>
+      <h2>NO LEAS EN VOZ ALTA</h2>
+      <p class="room-desc">
+        La pantalla muestra cuatro símbolos. Algunos están dañados.
+        Al tocarlos, el mensaje se vuelve un poco más claro.
+        Encuentra el orden correcto.
+      </p>
+
+      <div class="objects">
+        <button class="object" id="symbolEye">
+          <span class="symbol">◉</span>
+          OJO
+        </button>
+        <button class="object" id="symbolMoon">
+          <span class="symbol">☾</span>
+          LUNA
+        </button>
+        <button class="object" id="symbolCross">
+          <span class="symbol">†</span>
+          CRUZ
+        </button>
+        <button class="object" id="symbolKey">
+          <span class="symbol">⌁</span>
+          LLAVE
+        </button>
+      </div>
+
+      <div id="clueBox" class="clue">
+        MENSAJE RECUPERADO: «EL OJO VA PRIMERO. LA LLAVE VA AL FINAL.
+        LA LUNA ESTÁ ANTES QUE LA CRUZ.»
+      </div>
+
+      <div class="puzzle">
+        <p class="small">INTRODUCE LOS CUATRO NÚMEROS EN EL ORDEN INDICADO.</p>
+        <input id="answer3" type="text" inputmode="numeric" maxlength="4" placeholder="____">
+        <button id="submit3">ENVIAR MENSAJE</button>
+      </div>
+    </div>`;
+
+  const symbolData = {
+    symbolEye: ["El ojo te observa desde el otro lado. Su número es **7**.", "7"],
+    symbolMoon: ["La luna está cubierta de marcas. Su número es **3**.", "3"],
+    symbolCross: ["La cruz está al revés. Su número es **1**.", "1"],
+    symbolKey: ["La llave está caliente. Su número es **4**.", "4"]
+  };
+
+  Object.keys(symbolData).forEach(id => {
+    document.getElementById(id).onclick = () => {
+      if (!foundClues.includes(id)) {
+        foundClues.push(id);
+        document.getElementById(id).classList.add("found");
+        document.getElementById(id).innerHTML += " ✓";
+      }
+      document.getElementById("clueBox").innerHTML =
+        symbolData[id][0] + "<br><br>SÍMBOLOS EXAMINADOS: " +
+        foundClues.length + " / 4";
+    };
+  });
+
+  document.getElementById("submit3").onclick = () => {
+    if (foundClues.length < 4) {
+      showMessage("EXAMINA TODOS LOS SÍMBOLOS.");
+      return;
+    }
+
+    checkAnswer("answer3", "7314", () => {
+      finishGame();
+    }, "EL MENSAJE HA ENCONTRADO TU UBICACIÓN.");
+  };
+}
+
+/* =====================================================
+   FINAL — TERMINAL Y CARTA
+   ===================================================== */
+
+function finishGame() {
+  gameHeader.style.display = "none";
+  scene.classList.add("hidden");
+  message.textContent = "";
+  finalLayout.style.display = "flex";
+  document.getElementById("systemStatus").textContent = "ARCHIVO ABIERTO";
+  startClock();
+  startTypingLetter();
+  scare("ARCHIVO FINAL DESBLOQUEADO.");
+}
+
+function startTypingLetter() {
+  clearInterval(letterTimer);
+
+  const output = document.getElementById("letterText");
+  const cursor = document.getElementById("cursor");
+
+  output.textContent = "";
+  cursor.style.display = "inline-block";
+
+  let index = 0;
+
+  letterTimer = setInterval(() => {
+    if (index >= LETTER.length) {
+      clearInterval(letterTimer);
+      cursor.style.display = "inline-block";
+      restartArea.classList.remove("hidden");
+      return;
+    }
+
+    output.textContent += LETTER[index];
+    index++;
+
+    if (index > 500 && Math.random() < .035) {
+      document.getElementById("letterPanel").classList.add("glitch");
+      setTimeout(() => {
+        document.getElementById("letterPanel").classList.remove("glitch");
+      }, 500);
+    }
+
+    if (index % 3 === 0) {
+      output.scrollIntoView({ block: "end", behavior: "smooth" });
+    }
+  }, 38);
+}
+
+/* =====================================================
+   CONTADOR EN TIEMPO REAL
+   ===================================================== */
+
+function updateClock() {
+  const now = new Date();
+  let difference = now - START_DATE;
+
+  if (difference < 0) difference = 0;
+
+  const totalSeconds = Math.floor(difference / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("days").textContent = String(days).padStart(3, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+function startClock() {
+  updateClock();
+  clearInterval(clockTimer);
+  clockTimer = setInterval(updateClock, 1000);
+}
+
+/* =====================================================
+   REINICIO COMPLETO
+   ===================================================== */
+
+function fullRestart() {
+  lives = 3;
+  currentLevel = 1;
+  foundClues = [];
+
+  clearInterval(letterTimer);
+  clearInterval(clockTimer);
+
+  finalLayout.style.display = "none";
+  restartArea.classList.add("hidden");
+  gameHeader.style.display = "flex";
+  scene.classList.remove("hidden");
+  scene.classList.remove("glitch");
+
+  updateLives();
+  renderLevel1();
+
+  document.getElementById("systemStatus").textContent = "CONEXIÓN INESTABLE";
+}
+
+document.getElementById("restartButton").addEventListener("click", fullRestart);
+
+</script>
+</body>
+</html>
