@@ -1,84 +1,1030 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="KURAYAMI.EXE — The Last Visitor. Un juego de horror psicológico y acertijos.">
-  <title>KURAYAMI.EXE — The Last Visitor</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160506">
+<title>ñamuñamu.com</title>
+
+<style>
+:root {
+    --black: #080606;
+    --dark: #160506;
+    --red: #a90013;
+    --bright: #ed172b;
+    --text: #d9bfc0;
+    --muted: #947b7d;
+    --border: #601018;
+}
+
+* {
+    box-sizing: border-box;
+    cursor: url("https://64.media.tumblr.com/d4a50c1b4d90a1eccf75ccca47199961/b261dfe74ba3f797-4e/s250x250_c1/b8ad33e140c516f3c0960a2572806ef066ef50d0.gifv"), auto;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #100809;
+    background-image:
+        linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
+        url("https://i.pinimg.com/originals/b7/9a/f5/b79af5850ce890e052487cc88ab91251.gif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: Verdana, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,0,0,.25) 3px,
+        rgba(0,0,0,.25) 4px
+    );
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse,
+        transparent 45%,
+        rgba(0,0,0,.55) 100%
+    );
+}
+
+.site-header {
+    position: relative;
+    z-index: 10;
+    padding: 13px;
+    text-align: center;
+    background: rgba(5,0,0,.9);
+    border-bottom: 2px solid #6d0713;
+    box-shadow: 0 4px 20px #000;
+}
+
+.site-title {
+    margin: 0;
+    font-family: monospace;
+    color: #e72738;
+    font-size: clamp(21px, 4vw, 31px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 5px red, 0 0 15px #8b0010;
+}
+
+.site-subtitle {
+    font-family: monospace;
+    color: #86686b;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.open-drawer {
+    position: fixed;
+    z-index: 1100;
+    right: 15px;
+    bottom: 15px;
+    display: none;
+    padding: 11px 15px;
+    color: #ffb5b9;
+    background: #240509;
+    border: 1px solid #a00016;
+    box-shadow: 0 0 12px #80000d;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.open-drawer.visible {
+    display: block;
+}
+
+.drawer-overlay {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(0,0,0,.78);
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 12px;
+}
+
+.drawer {
+    position: relative;
+    width: min(1120px, 100%);
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        linear-gradient(rgba(0,0,0,.83),rgba(0,0,0,.91)),
+        url("https://i.pinimg.com/originals/a1/7e/d0/a17ed0a1a3ea7e59b8077d4fb9e3d352.gif");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #850b19;
+    box-shadow: 0 0 20px #8e0015, inset 0 0 35px #250006;
+    padding: 15px;
+}
+
+.drawer.closed {
+    display: none;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #6d101a;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.profile-top h2 {
+    color: #ed2738;
+    font-family: monospace;
+    font-size: clamp(15px, 3vw, 21px);
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 8px red;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.profile-actions button {
+    background: #210509;
+    border: 1px solid #83101d;
+    color: #d6a1a5;
+    padding: 7px 10px;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.profile-actions button:hover,
+.open-drawer:hover {
+    background: #65000e;
+    color: white;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+    grid-template-areas:
+        "profile letter"
+        "gifs timer";
+    grid-template-rows: minmax(175px,auto) minmax(330px,auto);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.panel {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,rgba(31,5,9,.95),rgba(5,3,4,.97));
+    border: 2px solid #6f0c19;
+    box-shadow: 4px 5px 0 rgba(90,0,10,.65), inset 0 0 20px rgba(105,0,15,.12);
+    padding: 12px;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,transparent,#b20b21,transparent);
+}
+
+.panel-heading {
+    margin: -12px -12px 12px;
+    padding: 9px 11px;
+    background: rgba(0,0,0,.8);
+    border-bottom: 1px solid #72101a;
+    color: #e3404d;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.profile-card { grid-area: profile; min-height: 175px; }
+.letter-card { grid-area: letter; min-height: 360px; }
+.gif-card { grid-area: gifs; min-height: 330px; }
+.timer-card { grid-area: timer; min-height: 175px; }
+</style>
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
 
-  <main id="app">
-    <section id="intro" class="screen intro-screen">
-      <div class="browser-window">
-        <div class="titlebar"><span>● KURAYAMI.EXE — ARCHIVE TERMINAL</span><span>_ □ ×</span></div>
-        <div class="browser-menu">FILE&nbsp;&nbsp; EDIT&nbsp;&nbsp; VIEW&nbsp;&nbsp; FAVORITES&nbsp;&nbsp; HELP</div>
-        <div class="intro-content">
-          <p class="tiny blink">[ CONEXIÓN INESTABLE · ARCHIVO RECUPERADO 03/10/26 ]</p>
-          <pre class="ascii-logo" aria-label="KURAYAMI">ＫＵＲＡＹＡＭＩ
-      .  .  .
-   THE LAST VISITOR</pre>
-          <div class="warning-frame">
-            <p class="warning-title">AVISO DEL ADMINISTRADOR</p>
-            <p>Esta página no debería seguir en línea.</p>
-            <p>Si escuchas que alguien llama desde el otro lado de la puerta,</p>
-            <p class="red-text">NO CONTESTES CON TU NOMBRE.</p>
-          </div>
-          <p class="intro-copy">Se han encontrado cuatro habitaciones en el archivo.<br>La salida está detrás de la última.</p>
-          <button id="enterBtn" class="enter-button">[ ENTRAR AL ARCHIVO ]</button>
-          <p class="tiny footer-tiny">BEST VIEWED AT 800×600 · SOUND RECOMMENDED · DO NOT CLOSE THIS WINDOW</p>
+<header class="site-header">
+    <h1 class="site-title">ñamuñamu.com</h1>
+    <div class="site-subtitle">PERSONAL PROFILE // 200X</div>
+</header>
+
+<div class="scarletangel"></div>
+<div class="mayura2"></div>
+
+<div class="snowflakes">
+    <div class="snowflake">✧</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">✧</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">✧</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">✧</div>
+    <div class="snowflake">❄</div>
+</div>
+
+<style>
+.profile-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px double #9d1423;
+    box-shadow: 0 0 10px #b00017, 0 0 25px rgba(160,0,15,.5);
+    animation: spin 18s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.status-area {
+    min-width: 0;
+    font-family: monospace;
+}
+
+.online-label {
+    color: #ff303d;
+    font-size: 12px;
+    text-shadow: 0 0 7px red;
+    margin-bottom: 8px;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #ff172a;
+    border-radius: 50%;
+    box-shadow: 0 0 8px red;
+    margin-right: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .2; }
+}
+
+.status-text {
+    font-size: 13px;
+    color: #e7bfc2;
+    margin-bottom: 10px;
+}
+
+.blinkie {
+    display: block;
+    width: 115px;
+    max-width: 100%;
+    height: auto;
+}
+
+.letter-content {
+    color: #cbaeb0;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.letter-content p {
+    margin: 0 0 13px;
+}
+
+.letter-content .signature {
+    margin-top: 25px;
+    color: #ed4554;
+    text-align: right;
+}
+
+.letter-content .small-note {
+    color: #8d5a60;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.gif-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    padding: 8px 2px;
+}
+
+.gif-content img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.gif-content .wide-gif {
+    width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+}
+
+.gif-content .medium-gif {
+    width: min(46%,210px);
+    max-height: 180px;
+}
+
+.gif-content .small-gif {
+    width: 85px;
+    max-height: 100px;
+}
+
+.gif-note {
+    color: #80565a;
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.timer-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.timer-title {
+    color: #e83344;
+    font-family: monospace;
+    letter-spacing: 4px;
+    font-size: 15px;
+    text-shadow: 0 0 8px red;
+    margin-bottom: 15px;
+}
+
+.timer-numbers {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 5px;
+}
+
+.time-unit {
+    padding: 10px 3px;
+    background: rgba(75,0,10,.35);
+    border: 1px solid #58101a;
+}
+
+.time-value {
+    display: block;
+    color: #ff3448;
+    font-family: monospace;
+    font-size: clamp(16px,2.5vw,24px);
+    text-shadow: 0 0 8px red;
+}
+
+.time-label {
+    display: block;
+    color: #9c777a;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.timer-date {
+    color: #79585b;
+    font-family: monospace;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* DECORACIONES */
+
+.scarletangel {
+    position: fixed;
+    left: 5px;
+    bottom: 5px;
+    width: 130px;
+    height: 170px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .65;
+    background: url("https://i.imgur.com/3bkohfc.png") center/contain no-repeat;
+}
+
+.mayura2 {
+    position: fixed;
+    right: 5px;
+    bottom: 5px;
+    width: 160px;
+    height: 130px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .65;
+    background: url("https://i.imgur.com/4R6N5o9.png") center/contain no-repeat;
+}
+
+/* NIEVE */
+
+.snowflake {
+    position: fixed;
+    top: -30px;
+    z-index: 20;
+    pointer-events: none;
+    color: #d7a0a4;
+    font-size: 13px;
+    text-shadow: 0 0 5px #ff001b;
+    animation: snowfall 12s linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 5%; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 17%; animation-delay: 3s; }
+.snowflake:nth-child(3) { left: 29%; animation-delay: 6s; }
+.snowflake:nth-child(4) { left: 41%; animation-delay: 1s; }
+.snowflake:nth-child(5) { left: 53%; animation-delay: 5s; }
+.snowflake:nth-child(6) { left: 65%; animation-delay: 2s; }
+.snowflake:nth-child(7) { left: 77%; animation-delay: 7s; }
+.snowflake:nth-child(8) { left: 90%; animation-delay: 4s; }
+
+@keyframes snowfall {
+    0% { transform: translate(0,-30px) rotate(0deg); opacity: 0; }
+    15% { opacity: .8; }
+    85% { opacity: .7; }
+    100% { transform: translate(70px,110vh) rotate(360deg); opacity: 0; }
+}
+
+/* MUSICA */
+
+.music-button {
+    position: fixed;
+    z-index: 1101;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(20,0,3,.94);
+    color: #e7a5aa;
+    border: 1px solid #8c1020;
+    padding: 9px 12px;
+    font-family: monospace;
+    font-size: 10px;
+    box-shadow: 0 0 10px rgba(180,0,20,.4);
+}
+
+.music-button:hover {
+    color: white;
+    background: #55000b;
+}
+
+.youtube-player {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: .01;
+    pointer-events: none;
+    left: -10px;
+    bottom: -10px;
+}
+
+/* TABLETS */
+
+@media (max-width: 760px) {
+    .drawer-overlay { padding: 5px; }
+    .drawer { padding: 10px; }
+
+    .profile-grid {
+        grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+        grid-template-rows: minmax(170px,auto) minmax(280px,auto);
+        gap: 9px;
+    }
+
+    .panel { padding: 9px; }
+
+    .panel-heading {
+        margin: -9px -9px 10px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .profile-photo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-content { gap: 8px; }
+    .letter-content { font-size: 12px; }
+    .timer-numbers { grid-template-columns: repeat(2,1fr); }
+    .timer-card { min-height: 180px; }
+    .scarletangel, .mayura2 { display: none; }
+}
+
+/* CELULARES */
+
+@media (max-width: 520px) {
+    body { background-attachment: scroll; }
+
+    .site-header { padding: 10px; }
+    .site-title { letter-spacing: 2px; }
+
+    .drawer-overlay { padding: 0; }
+
+    .drawer {
+        width: 100%;
+        border: 1px solid #790b19;
+        padding: 10px;
+    }
+
+    .profile-top { align-items: flex-start; }
+
+    .profile-top h2 {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .profile-actions button {
+        font-size: 10px;
+        padding: 6px;
+    }
+
+    .profile-grid {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-areas:
+            "profile"
+            "letter"
+            "gifs"
+            "timer";
+        grid-template-rows: auto;
+        gap: 11px;
+    }
+
+    .profile-card { min-height: 150px; }
+    .letter-card { min-height: 330px; }
+    .gif-card { min-height: 270px; }
+    .timer-card { min-height: 160px; }
+
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-content {
+        justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .status-text { font-size: 14px; }
+    .letter-content { font-size: 13px; line-height: 1.8; }
+    .gif-content { gap: 10px; }
+    .gif-content .medium-gif { width: 45%; }
+
+    .timer-numbers {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .time-value { font-size: 18px; }
+    .time-label { font-size: 8px; }
+
+    .music-button {
+        bottom: 8px;
+        left: 8px;
+        padding: 8px;
+    }
+
+    .open-drawer {
+        bottom: 8px;
+        right: 8px;
+    }
+
+    .snowflake { font-size: 10px; }
+}
+
+@media (max-width: 340px) {
+    .profile-photo { width: 78px; height: 78px; }
+    .blinkie { width: 90px; }
+    .timer-numbers { gap: 3px; }
+    .time-value { font-size: 15px; }
+}
+</style>
+</head>
+  
+<!-- CART DRAWER -->
+
+<div class="drawer-overlay" id="drawerOverlay">
+
+    <main class="drawer" id="profileDrawer">
+
+        <div class="profile-top">
+
+            <h2>✧ MY SPACE ✧</h2>
+
+            <div class="profile-actions">
+                <button id="musicSmall">♫ MUSIC</button>
+                <button id="closeDrawer">[ X ] CERRAR</button>
+            </div>
+
         </div>
-      </div>
-    </section>
 
-    <section id="game" class="screen game-screen hidden">
-      <header class="hud">
-        <div class="hud-brand">KURAYAMI<span>.EXE</span></div>
-        <div id="levelLabel" class="level-label">ROOM 01 / 04</div>
-        <div class="lives" aria-label="Vidas restantes"><span>INTENTOS</span><b id="livesValue">♥ ♥ ♥</b></div>
-      </header>
-      <div class="game-frame">
-        <div class="scene-wrap">
-          <canvas id="scene" width="960" height="540" aria-label="Escenario del juego"></canvas>
-          <div class="scene-caption" id="sceneCaption">NO HAY NADIE EN CASA.</div>
+        <div class="profile-grid">
+
+            <!-- =================================
+                 CUADRO 1: PERFIL
+            ================================== -->
+
+            <section class="panel profile-card">
+
+                <div class="panel-heading">PROFILE</div>
+
+                <div class="profile-content">
+
+                    <!-- CAMBIA TU FOTO AQUÍ -->
+                    <img
+                        class="profile-photo"
+                        src="https://share.google/HEiuTDuvW0ttsgNBu"
+                        alt="Foto de perfil"
+                    >
+
+                    <div class="status-area">
+
+                        <div class="online-label">
+                            <span class="online-dot"></span>
+                            online
+                        </div>
+
+                        <div class="status-text">
+                            enamorada
+                        </div>
+
+                        <img
+                            class="blinkie"
+                            src="https://media.tenor.com/nB0XKaVcgAkAAAAi/blinkies-blinkie.gif"
+                            alt="Blinkie"
+                        >
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CUADRO 2: TU CARTA
+            ================================== -->
+
+            <section class="panel letter-card">
+
+                <div class="panel-heading">
+                    A LETTER FOR YOU
+                </div>
+
+                <div class="letter-content">
+
+                    <!--
+                    ===================================
+                    EDITA TU CARTA DESDE AQUÍ.
+                    Puedes cambiar todos los párrafos.
+                    ===================================
+                    -->
+
+                    <p>
+                        Hola, mi amor.
+                    </p>
+
+                    <p>
+                        No sé exactamente cómo explicar todo lo
+                        que siento por ti, pero quería dejarte
+                        un pequeño rincón de internet que fuera
+                        solamente nuestro.
+                    </p>
+
+                    <p>
+                        Entre todas las cosas que existen en
+                        este mundo, me alegra muchísimo haberte
+                        encontrado. Me gusta pensar que, de
+                        alguna manera, este pequeño espacio
+                        puede guardar una parte de lo que somos.
+                    </p>
+
+                    <p>
+                        Quiero seguir compartiendo contigo
+                        momentos, recuerdos, canciones y todas
+                        esas pequeñas cosas que hacen que
+                        estar contigo sea tan especial.
+                    </p>
+
+                    <p>
+                        Si alguna vez vuelves a entrar aquí,
+                        quiero que recuerdes que hay alguien
+                        que piensa en ti incluso cuando no
+                        estás mirando la pantalla.
+                    </p>
+
+                    <p class="signature">
+                        Con todo mi amor. ♡
+                    </p>
+
+                    <p class="small-note">
+                        [ this page belongs to us ]
+                    </p>
+
+                    <!-- FIN DE TU CARTA -->
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CUADRO 4: COLECCIÓN DE GIFS
+            ================================== -->
+
+            <section class="panel gif-card">
+
+                <div class="panel-heading">
+                    MY GIF COLLECTION
+                </div>
+
+                <div class="gif-content">
+
+                    <!--
+                    AGREGA TUS GIFS AQUÍ.
+
+                    Para añadir otro GIF, copia:
+
+                    <img class="medium-gif"
+                    src="URL_DE_TU_GIF"
+                    alt="GIF">
+
+                    -->
+
+                    <img
+                        class="wide-gif"
+                        src="https://64.media.tumblr.com/4b224a9a145ed362e5dd61c27c5d243d/9767703b546d4cc3-26/s500x750/1a207d3b16765d65e423734ff14bdc519964dc96.gifv"
+                        alt="GIF 1"
+                    >
+
+                    <img
+                        class="medium-gif"
+                        src="https://64.media.tumblr.com/6c47f64528ef7d64ca593b7623009328/3d23c3979b767a92-48/s500x750/43bb4f0d29eba76f085fc5ac77181e46c78f99af.gifv"
+                        alt="GIF 2"
+                    >
+
+                    <img
+                        class="medium-gif"
+                        src="https://64.media.tumblr.com/6f7c4e869b8d39b73a2200a33506630d/8c6c9c67e7bd719d-e9/s400x600/dfb892f65b4f100408eb8cbe76a74d428d3e5631.gifv"
+                        alt="GIF 3"
+                    >
+
+                    <div class="gif-note">
+                        graphics / animations / memories
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CUADRO 3: CONTADOR
+            ================================== -->
+
+            <section class="panel timer-card">
+
+                <div class="timer-title">
+                    tiempo juntos
+                </div>
+
+                <div class="timer-numbers">
+
+                    <div class="time-unit">
+                        <span class="time-value" id="days">000</span>
+                        <span class="time-label">DÍAS</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <span class="time-value" id="hours">00</span>
+                        <span class="time-label">HORAS</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <span class="time-value" id="minutes">00</span>
+                        <span class="time-label">MIN</span>
+                    </div>
+
+                    <div class="time-unit">
+                        <span class="time-value" id="seconds">00</span>
+                        <span class="time-label">SEG</span>
+                    </div>
+
+                </div>
+
+                <div class="timer-date">
+                    SINCE 03.10.2026
+                </div>
+
+            </section>
+
         </div>
-        <aside class="terminal">
-          <div class="terminal-head"><span>◇</span> ARCHIVE / INPUT</div>
-          <p id="storyText" class="story-text"></p>
-          <div id="puzzleArea" class="puzzle-area"></div>
-          <div id="feedback" class="feedback" aria-live="polite">ESPERANDO ENTRADA...</div>
-          <div class="terminal-foot"><span>SYS: 0x00A1</span><span id="clockLabel">--:--:--</span></div>
-        </aside>
-      </div>
-      <footer class="game-footer"><span>DO NOT TRUST THE REFLECTION.</span><span>ESC: PAUSE AUDIO</span></footer>
-    </section>
 
-    <section id="reward" class="screen reward-screen hidden">
-      <article class="letter">
-        <div class="letter-stamp">消</div>
-        <p class="letter-kicker">ARCHIVO CERRADO · VISITANTE REGISTRADO</p>
-        <h1>Buen trabajo.<br>Nos vemos pronto</h1>
-        <div class="letter-rule"></div>
-        <p class="letter-small">El tiempo no se detuvo cuando saliste.</p>
-        <div class="counter-label">TIEMPO DESDE EL PRIMER REGISTRO</div>
-        <div id="elapsed" class="elapsed">Calculando...</div>
-        <button id="againBtn" class="enter-button">VOLVER A LA PORTADA</button>
-        <p class="letter-sign">— administración del archivo</p>
-      </article>
-    </section>
-  </main>
+    </main>
 
-  <div id="scare" class="scare hidden" aria-hidden="true">
-    <canvas id="scareCanvas" width="960" height="540"></canvas>
-    <div class="scare-message">見ている</div>
-  </div>
+</div>
 
-  <!-- YouTube player is visually hidden; it is created after the user's click. -->
-  <div id="youtubeHost" class="youtube-host" aria-hidden="true"></div>
-  <script src="game.js"></script>
+<!-- BOTÓN PARA VOLVER A ABRIR EL PERFIL -->
+
+<button class="open-drawer" id="openDrawer">
+    OPEN PROFILE
+</button>
+
+<!-- BOTÓN DE MÚSICA -->
+
+<button class="music-button" id="musicButton">
+    ♫ Play Música
+</button>
+
+<!-- REPRODUCTOR DE YOUTUBE -->
+
+<iframe
+    class="youtube-player"
+    id="youtubePlayer"
+    src="https://www.youtube.com/embed/h_dJb1LVzD0?autoplay=1&mute=0&loop=1&playlist=h_dJb1LVzD0&controls=0&enablejsapi=1"
+    title="Nuestra canción"
+    allow="autoplay; encrypted-media"
+    referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+
+<script>
+
+/* ABRIR Y CERRAR PERFIL */
+
+const drawer = document.getElementById("profileDrawer");
+const openButton = document.getElementById("openDrawer");
+const closeButton = document.getElementById("closeDrawer");
+const overlay = document.getElementById("drawerOverlay");
+
+function closeProfile() {
+    drawer.classList.add("closed");
+    openButton.classList.add("visible");
+    overlay.style.background = "transparent";
+}
+
+function openProfile() {
+    drawer.classList.remove("closed");
+    openButton.classList.remove("visible");
+    overlay.style.background = "rgba(0,0,0,.78)";
+}
+
+closeButton.addEventListener("click", closeProfile);
+openButton.addEventListener("click", openProfile);
+
+
+/* CONTADOR DESDE EL 03 DE OCTUBRE DE 2026 */
+
+const startDate = new Date(2026, 9, 3, 0, 0, 0);
+
+function updateTimer() {
+
+    const now = new Date();
+
+    let difference = now.getTime() - startDate.getTime();
+
+    if (difference < 0) {
+        difference = 0;
+    }
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+    );
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").textContent =
+        String(days).padStart(3, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+
+/* MÚSICA DE YOUTUBE */
+
+const player = document.getElementById("youtubePlayer");
+const musicButton = document.getElementById("musicButton");
+const musicSmall = document.getElementById("musicSmall");
+
+let musicPlaying = false;
+
+function sendYouTubeCommand(command) {
+
+    player.contentWindow.postMessage(
+        JSON.stringify({
+            event: "command",
+            func: command,
+            args: []
+        }),
+        "*"
+    );
+}
+
+function playMusic() {
+    sendYouTubeCommand("playVideo");
+    musicPlaying = true;
+    musicButton.textContent = "♫ Pausar Música";
+    musicSmall.textContent = "♫ PLAYING";
+}
+
+function pauseMusic() {
+    sendYouTubeCommand("pauseVideo");
+    musicPlaying = false;
+    musicButton.textContent = "♫ Play Música";
+    musicSmall.textContent = "♫ MUSIC";
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        pauseMusic();
+    } else {
+        playMusic();
+    }
+}
+
+musicButton.addEventListener("click", toggleMusic);
+musicSmall.addEventListener("click", toggleMusic);
+
+/* INTENTO DE REPRODUCCIÓN AUTOMÁTICA */
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        playMusic();
+    }, 1200);
+});
+
+/* ACTIVACIÓN CON EL PRIMER TOQUE */
+
+let firstInteraction = false;
+
+function activateMusic() {
+    if (!firstInteraction) {
+        firstInteraction = true;
+        playMusic();
+    }
+}
+
+document.addEventListener(
+    "pointerdown",
+    activateMusic,
+    { once: true }
+);
+
+</script>
+
 </body>
 </html>
