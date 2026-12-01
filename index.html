@@ -5,65 +5,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080607">
-
   <title>THE CORRUPTED WEBSITE</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
   <main id="game">
-
     <div class="computer">
 
       <header class="topbar">
-        THE CORRUPTED WEBSITE
-        <span style="float:right">2003 // UNKNOWN SERVER</span>
+        <span>THE CORRUPTED WEBSITE</span>
+        <span>2003 // UNKNOWN SERVER</span>
       </header>
 
       <section class="screen">
-
         <div class="room" id="room">
 
+          <div class="wallpaper"></div>
+          <div class="ceiling"></div>
           <div class="floor"></div>
 
-          <div class="furniture bed"></div>
+          <div class="window">
+            <div class="window-frame">
+              <div class="window-glass">
+                <div class="moon"></div>
+                <div class="window-shadow"></div>
+              </div>
+              <div class="window-cross"></div>
+            </div>
+            <div class="curtain curtain-left"></div>
+            <div class="curtain curtain-right"></div>
+          </div>
 
-          <div class="furniture cabinet"></div>
+          <div class="wall-picture">
+            <div class="picture-frame">
+              <div class="picture-image">
+                <div class="picture-person"></div>
+              </div>
+            </div>
+          </div>
 
-          <div class="mirror" id="mirror"></div>
+          <div class="mirror" id="mirror">
+            <div class="mirror-frame">
+              <div class="mirror-glass">
+                <div class="reflection">
+                  <div class="reflection-head"></div>
+                  <div class="reflection-body"></div>
+                </div>
+                <div class="mirror-glare"></div>
+              </div>
+            </div>
+          </div>
 
-          <div class="television"></div>
+          <div class="bed">
+            <div class="bed-headboard"></div>
+            <div class="pillow pillow-one"></div>
+            <div class="pillow pillow-two"></div>
+            <div class="blanket"></div>
+            <div class="blanket-fold"></div>
+            <div class="bed-shadow"></div>
+          </div>
 
-          <!-- INTERACTIVE OBJECTS -->
+          <div class="nightstand">
+            <div class="nightstand-top"></div>
+            <div class="drawer drawer-one"></div>
+            <div class="drawer drawer-two"></div>
+            <div class="drawer-handle"></div>
+            <div class="lamp">
+              <div class="lamp-shade"></div>
+              <div class="lamp-stem"></div>
+              <div class="lamp-base"></div>
+            </div>
+          </div>
+
+          <div class="television">
+            <div class="tv-frame">
+              <div class="tv-screen">
+                <div class="tv-static"></div>
+                <div class="tv-face"></div>
+              </div>
+              <div class="tv-controls"></div>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+
+          <div class="cabinet">
+            <div class="cabinet-top"></div>
+            <div class="cabinet-door">
+              <div class="cabinet-knob"></div>
+            </div>
+            <div class="cabinet-bottom"></div>
+          </div>
+
+          <div class="rug"></div>
+          <div class="floor-shadow"></div>
+          <div class="dust dust-one"></div>
+          <div class="dust dust-two"></div>
+          <div class="dust dust-three"></div>
 
           <button class="hotspot"
-            style="left:43%;top:10%;width:19%;height:42%"
+            style="left:39%;top:8%;width:22%;height:43%"
             aria-label="Examinar espejo"
-            onclick="examine('mirror')">
-          </button>
+            onclick="examine('mirror')"></button>
 
           <button class="hotspot"
-            style="right:29%;bottom:25%;width:17%;height:19%"
+            style="right:28%;bottom:24%;width:19%;height:25%"
             aria-label="Examinar televisión"
-            onclick="examine('television')">
-          </button>
+            onclick="examine('television')"></button>
 
           <button class="hotspot"
-            style="left:5%;bottom:24%;width:32%;height:23%"
+            style="left:4%;bottom:19%;width:43%;height:35%"
             aria-label="Examinar cama"
-            onclick="examine('bed')">
-          </button>
+            onclick="examine('bed')"></button>
 
           <button class="hotspot"
-            style="right:5%;bottom:24%;width:18%;height:35%"
+            style="right:4%;bottom:18%;width:20%;height:42%"
             aria-label="Examinar cajón"
-            onclick="examine('cabinet')">
-          </button>
+            onclick="examine('cabinet')"></button>
 
         </div>
-
       </section>
 
       <footer class="dialogue" id="dialogue">
@@ -73,10 +133,8 @@
       </footer>
 
     </div>
-
   </main>
 
   <script src="game.js"></script>
-
 </body>
 </html>
