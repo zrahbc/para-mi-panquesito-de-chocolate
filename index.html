@@ -1,140 +1,84 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080607">
-  <title>THE CORRUPTED WEBSITE</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="KURAYAMI.EXE — The Last Visitor. Un juego de horror psicológico y acertijos.">
+  <title>KURAYAMI.EXE — The Last Visitor</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <main id="game">
-    <div class="computer">
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
 
-      <header class="topbar">
-        <span>THE CORRUPTED WEBSITE</span>
-        <span>2003 // UNKNOWN SERVER</span>
-      </header>
-
-      <section class="screen">
-        <div class="room" id="room">
-
-          <div class="wallpaper"></div>
-          <div class="ceiling"></div>
-          <div class="floor"></div>
-
-          <div class="window">
-            <div class="window-frame">
-              <div class="window-glass">
-                <div class="moon"></div>
-                <div class="window-shadow"></div>
-              </div>
-              <div class="window-cross"></div>
-            </div>
-            <div class="curtain curtain-left"></div>
-            <div class="curtain curtain-right"></div>
+  <main id="app">
+    <section id="intro" class="screen intro-screen">
+      <div class="browser-window">
+        <div class="titlebar"><span>● KURAYAMI.EXE — ARCHIVE TERMINAL</span><span>_ □ ×</span></div>
+        <div class="browser-menu">FILE&nbsp;&nbsp; EDIT&nbsp;&nbsp; VIEW&nbsp;&nbsp; FAVORITES&nbsp;&nbsp; HELP</div>
+        <div class="intro-content">
+          <p class="tiny blink">[ CONEXIÓN INESTABLE · ARCHIVO RECUPERADO 03/10/26 ]</p>
+          <pre class="ascii-logo" aria-label="KURAYAMI">ＫＵＲＡＹＡＭＩ
+      .  .  .
+   THE LAST VISITOR</pre>
+          <div class="warning-frame">
+            <p class="warning-title">AVISO DEL ADMINISTRADOR</p>
+            <p>Esta página no debería seguir en línea.</p>
+            <p>Si escuchas que alguien llama desde el otro lado de la puerta,</p>
+            <p class="red-text">NO CONTESTES CON TU NOMBRE.</p>
           </div>
-
-          <div class="wall-picture">
-            <div class="picture-frame">
-              <div class="picture-image">
-                <div class="picture-person"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mirror" id="mirror">
-            <div class="mirror-frame">
-              <div class="mirror-glass">
-                <div class="reflection">
-                  <div class="reflection-head"></div>
-                  <div class="reflection-body"></div>
-                </div>
-                <div class="mirror-glare"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bed">
-            <div class="bed-headboard"></div>
-            <div class="pillow pillow-one"></div>
-            <div class="pillow pillow-two"></div>
-            <div class="blanket"></div>
-            <div class="blanket-fold"></div>
-            <div class="bed-shadow"></div>
-          </div>
-
-          <div class="nightstand">
-            <div class="nightstand-top"></div>
-            <div class="drawer drawer-one"></div>
-            <div class="drawer drawer-two"></div>
-            <div class="drawer-handle"></div>
-            <div class="lamp">
-              <div class="lamp-shade"></div>
-              <div class="lamp-stem"></div>
-              <div class="lamp-base"></div>
-            </div>
-          </div>
-
-          <div class="television">
-            <div class="tv-frame">
-              <div class="tv-screen">
-                <div class="tv-static"></div>
-                <div class="tv-face"></div>
-              </div>
-              <div class="tv-controls"></div>
-            </div>
-            <div class="tv-stand"></div>
-          </div>
-
-          <div class="cabinet">
-            <div class="cabinet-top"></div>
-            <div class="cabinet-door">
-              <div class="cabinet-knob"></div>
-            </div>
-            <div class="cabinet-bottom"></div>
-          </div>
-
-          <div class="rug"></div>
-          <div class="floor-shadow"></div>
-          <div class="dust dust-one"></div>
-          <div class="dust dust-two"></div>
-          <div class="dust dust-three"></div>
-
-          <button class="hotspot"
-            style="left:39%;top:8%;width:22%;height:43%"
-            aria-label="Examinar espejo"
-            onclick="examine('mirror')"></button>
-
-          <button class="hotspot"
-            style="right:28%;bottom:24%;width:19%;height:25%"
-            aria-label="Examinar televisión"
-            onclick="examine('television')"></button>
-
-          <button class="hotspot"
-            style="left:4%;bottom:19%;width:43%;height:35%"
-            aria-label="Examinar cama"
-            onclick="examine('bed')"></button>
-
-          <button class="hotspot"
-            style="right:4%;bottom:18%;width:20%;height:42%"
-            aria-label="Examinar cajón"
-            onclick="examine('cabinet')"></button>
-
+          <p class="intro-copy">Se han encontrado cuatro habitaciones en el archivo.<br>La salida está detrás de la última.</p>
+          <button id="enterBtn" class="enter-button">[ ENTRAR AL ARCHIVO ]</button>
+          <p class="tiny footer-tiny">BEST VIEWED AT 800×600 · SOUND RECOMMENDED · DO NOT CLOSE THIS WINDOW</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <footer class="dialogue" id="dialogue">
-        ……だれか、いるの？
-        <br>
-        <span>¿Hay alguien aquí?</span>
-      </footer>
+    <section id="game" class="screen game-screen hidden">
+      <header class="hud">
+        <div class="hud-brand">KURAYAMI<span>.EXE</span></div>
+        <div id="levelLabel" class="level-label">ROOM 01 / 04</div>
+        <div class="lives" aria-label="Vidas restantes"><span>INTENTOS</span><b id="livesValue">♥ ♥ ♥</b></div>
+      </header>
+      <div class="game-frame">
+        <div class="scene-wrap">
+          <canvas id="scene" width="960" height="540" aria-label="Escenario del juego"></canvas>
+          <div class="scene-caption" id="sceneCaption">NO HAY NADIE EN CASA.</div>
+        </div>
+        <aside class="terminal">
+          <div class="terminal-head"><span>◇</span> ARCHIVE / INPUT</div>
+          <p id="storyText" class="story-text"></p>
+          <div id="puzzleArea" class="puzzle-area"></div>
+          <div id="feedback" class="feedback" aria-live="polite">ESPERANDO ENTRADA...</div>
+          <div class="terminal-foot"><span>SYS: 0x00A1</span><span id="clockLabel">--:--:--</span></div>
+        </aside>
+      </div>
+      <footer class="game-footer"><span>DO NOT TRUST THE REFLECTION.</span><span>ESC: PAUSE AUDIO</span></footer>
+    </section>
 
-    </div>
+    <section id="reward" class="screen reward-screen hidden">
+      <article class="letter">
+        <div class="letter-stamp">消</div>
+        <p class="letter-kicker">ARCHIVO CERRADO · VISITANTE REGISTRADO</p>
+        <h1>Buen trabajo.<br>Nos vemos pronto</h1>
+        <div class="letter-rule"></div>
+        <p class="letter-small">El tiempo no se detuvo cuando saliste.</p>
+        <div class="counter-label">TIEMPO DESDE EL PRIMER REGISTRO</div>
+        <div id="elapsed" class="elapsed">Calculando...</div>
+        <button id="againBtn" class="enter-button">VOLVER A LA PORTADA</button>
+        <p class="letter-sign">— administración del archivo</p>
+      </article>
+    </section>
   </main>
 
+  <div id="scare" class="scare hidden" aria-hidden="true">
+    <canvas id="scareCanvas" width="960" height="540"></canvas>
+    <div class="scare-message">見ている</div>
+  </div>
+
+  <!-- YouTube player is visually hidden; it is created after the user's click. -->
+  <div id="youtubeHost" class="youtube-host" aria-hidden="true"></div>
   <script src="game.js"></script>
 </body>
 </html>
