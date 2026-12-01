@@ -1,1 +1,310 @@
 
+/* =================================
+   THE CORRUPTED WEBSITE
+   JAPANESE INTERNET HORROR · 2003
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+:root {
+  --blood: #8e101b;
+  --dark-red: #36070d;
+  --black: #080607;
+  --gray: #aaa0a0;
+  --pixel: 'DotGothic16', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050405;
+  color: #d7cccc;
+  font-family: var(--pixel);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* MAIN GAME */
+
+#game {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at center, #260b10 0%, #090607 75%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* OLD COMPUTER FRAME */
+
+.computer {
+  width: min(1100px, 96%);
+  margin: 18px auto;
+  border: 2px solid #54232a;
+  background: #0c090a;
+  box-shadow:
+    0 0 20px #650d1d66,
+    inset 0 0 25px #000;
+}
+
+.topbar {
+  background: linear-gradient(#35151b, #140a0d);
+  border-bottom: 1px solid #79313a;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #d7aeb3;
+}
+
+.screen {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  background: #100b0d;
+}
+
+/* ROOM */
+
+.room {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #170d12 0%,
+      #28141a 62%,
+      #11090c 100%
+    );
+}
+
+/* WALL LIGHTING */
+
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #79242b33,
+      transparent 65%
+    );
+  pointer-events: none;
+}
+
+/* FLOOR */
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 65px,
+      #00000035 66px 68px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #211216 0 35px,
+      #100a0d 36px 38px
+    );
+  border-top: 3px solid #3e2027;
+}
+
+/* FURNITURE */
+
+.furniture {
+  position: absolute;
+  background: #211316;
+  border: 3px solid #48252b;
+  box-shadow:
+    8px 9px 0 #080506,
+    inset 0 0 15px #000;
+}
+
+.bed {
+  left: 5%;
+  bottom: 24%;
+  width: 32%;
+  height: 23%;
+  border-radius: 5px 5px 0 0;
+}
+
+.bed::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #4a3034,
+      #4a3034 8px,
+      #382329 9px,
+      #382329 16px
+    );
+}
+
+.cabinet {
+  right: 5%;
+  bottom: 24%;
+  width: 18%;
+  height: 35%;
+}
+
+.cabinet::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 10%;
+  width: 80%;
+  border-top: 3px solid #67404a;
+}
+
+/* MIRROR */
+
+.mirror {
+  position: absolute;
+  left: 43%;
+  top: 10%;
+  width: 19%;
+  height: 42%;
+  border: 7px ridge #654047;
+  border-radius: 48% 48% 5px 5px;
+  background:
+    radial-gradient(ellipse, #57434a, #171116 75%);
+  box-shadow: 0 0 20px #a0273640;
+  overflow: hidden;
+}
+
+.mirror::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg,
+      transparent 30%,
+      #ffffff12 45%,
+      transparent 55%);
+}
+
+/* TELEVISION */
+
+.television {
+  position: absolute;
+  right: 29%;
+  bottom: 25%;
+  width: 17%;
+  height: 19%;
+  background: #100d10;
+  border: 7px solid #39272c;
+  border-radius: 8px;
+  box-shadow: 0 0 16px #a7192840;
+}
+
+.television::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #b6aeb2 0 1px,
+      #242024 2px 4px
+    );
+  animation: static 0.15s steps(2) infinite;
+}
+
+@keyframes static {
+  0% { opacity: .35; }
+  50% { opacity: .8; }
+  100% { opacity: .45; }
+}
+
+/* INTERACTIVE OBJECTS */
+
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  z-index: 5;
+  touch-action: manipulation;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  border-color: #b34a55;
+  background: #8e101b18;
+  outline: none;
+}
+
+/* DIALOGUE */
+
+.dialogue {
+  position: relative;
+  z-index: 10;
+  min-height: 90px;
+  background: #090607;
+  border-top: 2px solid #67232c;
+  padding: 18px;
+  color: #d9c4c6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* CRT EFFECT */
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    0deg,
+    #00000020 0px,
+    #00000020 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* GLITCH */
+
+.glitch {
+  animation: glitch .2s steps(2) infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); filter: none; }
+  25% { transform: translate(-2px, 1px); filter: hue-rotate(40deg); }
+  50% { transform: translate(2px, -1px); filter: contrast(1.5); }
+  75% { transform: translate(-1px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .computer {
+    width: 100%;
+    margin: 0;
+  }
+
+  .screen,
+  .room {
+    min-height: 520px;
+  }
+
+  .dialogue {
+    font-size: 12px;
+  }
+  }
