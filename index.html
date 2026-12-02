@@ -930,14 +930,9 @@ body::after {
 
 <!-- REPRODUCTOR DE YOUTUBE -->
 
-<iframe
-    class="youtube-player"
-    id="youtubePlayer"
-    src="https://www.youtube.com/embed/vbLLon6_PI4?enablejsapi=1&autoplay=1"
-    title="Nuestra canción"
-    allow="autoplay; encrypted-media"
-    referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
+    <iframe width="0" height="0" src="https://www.youtube.com/embed/vbLLon6_PI4?enablejsapi=1&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" data-ruffle-polyfilled="">
+
+    </iframe>
 
 <script>
 
@@ -1007,77 +1002,6 @@ function updateTimer() {
 
 updateTimer();
 setInterval(updateTimer, 1000);
-
-
-/* MÚSICA DE YOUTUBE */
-
-const player = document.getElementById("youtubePlayer");
-const musicButton = document.getElementById("musicButton");
-const musicSmall = document.getElementById("musicSmall");
-
-let musicPlaying = false;
-
-function sendYouTubeCommand(command) {
-
-    player.contentWindow.postMessage(
-        JSON.stringify({
-            event: "command",
-            func: command,
-            args: []
-        }),
-        "*"
-    );
-}
-
-function playMusic() {
-    sendYouTubeCommand("playVideo");
-    musicPlaying = true;
-    musicButton.textContent = "♫ Pausar Música";
-    musicSmall.textContent = "♫ PLAYING";
-}
-
-function pauseMusic() {
-    sendYouTubeCommand("pauseVideo");
-    musicPlaying = false;
-    musicButton.textContent = "♫ Play Música";
-    musicSmall.textContent = "♫ MUSIC";
-}
-
-function toggleMusic() {
-    if (musicPlaying) {
-        pauseMusic();
-    } else {
-        playMusic();
-    }
-}
-
-musicButton.addEventListener("click", toggleMusic);
-musicSmall.addEventListener("click", toggleMusic);
-
-/* INTENTO DE REPRODUCCIÓN AUTOMÁTICA */
-
-window.addEventListener("load", () => {
-    setTimeout(() => {
-        playMusic();
-    }, 1200);
-});
-
-/* ACTIVACIÓN CON EL PRIMER TOQUE */
-
-let firstInteraction = false;
-
-function activateMusic() {
-    if (!firstInteraction) {
-        firstInteraction = true;
-        playMusic();
-    }
-}
-
-document.addEventListener(
-    "pointerdown",
-    activateMusic,
-    { once: true }
-);
 
 </script>
 
