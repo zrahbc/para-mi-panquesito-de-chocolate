@@ -930,9 +930,87 @@ body::after {
 
 <!-- REPRODUCTOR DE YOUTUBE -->
 
-    <iframe width="0" height="0" src="https://www.youtube.com/embed/vbLLon6_PI4?enablejsapi=1&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" data-ruffle-polyfilled="">
+  const YOUTUBE_VIDEO_ID = "vbLLon6_PI4"
 
-    </iframe>
+function loadYouTubePlayer() {
+  if (window.YT && window.YT.Player) {
+    createPlayer();
+    return;
+  }
+
+  if (!document.getElementById("youtube-api")) {
+    const tag = document.createElement("script");
+    tag.id = "youtube-api";
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+}
+
+window.onYouTubeIframeAPIReady = function() {
+  createPlayer();
+};
+
+function createPlayer() {
+  if (ytPlayer) return;
+
+  ytPlayer = new YT.Player("player", {
+    height: "1",
+    width: "1",
+    videoId: YOUTUBE_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YOUTUBE_VIDEO_ID,
+      playsinline: 1
+    },
+    events: {
+      onReady: function(event) {
+        playerReady = true;
+        event.target.setVolume(45);
+      }
+    }
+  });
+}
+
+function startMusic() {
+  loadYouTubePlayer();
+
+  let attempts = 0;
+  const tryPlay = setInterval(() => {
+    attempts++;
+
+    if (playerReady && ytPlayer) {
+      ytPlayer.setVolume(Number(document.getElementById("volume").value));
+      ytPlayer.playVideo();
+      musicPlaying = true;
+      document.getElementById("musicToggle").textContent = "PAUSAR MÚSICA";
+      clearInterval(tryPlay);
+    }
+
+    if (attempts > 20) clearInterval(tryPlay);
+  }, 400);
+
+  musicControls.style.display = "block";
+}
+
+document.getElementById("musicToggle").addEventListener("click", () => {
+  if (!ytPlayer || !playerReady) return;
+
+  if (musicPlaying) {
+    ytPlayer.pauseVideo();
+    musicPlaying = false;
+    document.getElementById("musicToggle").textContent = "REPRODUCIR MÚSICA";
+  } else {
+    ytPlayer.playVideo();
+    musicPlaying = true;
+    document.getElementById("musicToggle").textContent = "PAUSAR MÚSICA";
+  }
+});
+
+document.getElementById("volume").addEventListener("input", e => {
+  if (ytPlayer && playerReady) ytPlayer.setVolume(Number(e.target.value));
+});
 
 <script>
 
