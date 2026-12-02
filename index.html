@@ -928,19 +928,6 @@ body::after {
     ♫ Play Música
 </button>
 
-<!-- Música de fondo -->
-    
-<div id="backgroundMusic">
-  <iframe
-    id="youtubeMusic"
-    width="0"
-    height="0"
-    src="https://www.youtube.com/embed/vbLLon6_PI4?autoplay=1&loop=1&playlist=vbLLon6_PI4"
-    allow="autoplay; encrypted-media"
-    style="display:none;"
-  ></iframe>
-</div>
-
 <script>
 
 /* ABRIR Y CERRAR PERFIL */
@@ -1012,22 +999,15 @@ setInterval(updateTimer, 1000);
 
 </script>
 
+<audio id="tiktokSound" loop>
+  <source src="Someone Is Here.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-let musicStarted = false;
-
-function startMusic() {
-  if (musicStarted) return;
-
-  const player = document.getElementById("youtubeMusic");
-
-  player.src =
-    "https://www.youtube.com/embed/vbLLon6_PI4?autoplay=1&loop=1&playlist=vbLLon6_PI4";
-
-  musicStarted = true;
-}
-
-document.addEventListener("click", startMusic, { once: true });
-document.addEventListener("touchstart", startMusic, { once: true });
+document.addEventListener("click", function() {
+  const audio = document.getElementById("tiktokSound");
+  audio.play();
+}, { once: true });
 </script>
 
 </body>
